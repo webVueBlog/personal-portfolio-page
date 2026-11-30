@@ -1,0 +1,1734 @@
+<!doctype html>
+<!--
+  SAMPLE: This is the portfolio template for the personal-portfolio-page skill.
+  Every name, project, number, award, and email below is demo content.
+  Replace all of it before delivery. The checker flags these tokens.
+-->
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f1efe9'/%3E%3Cpath d='M18 46V18h7l7 18 7-18h7v28' fill='none' stroke='%23161614' stroke-width='4'/%3E%3C/svg%3E">
+<title>林壑 — 建筑 / 室内 / 旧改</title>
+<meta name="description" content="林壑，独立建筑师，常驻杭州。建筑、室内与旧改项目，从场地上的一件具体事情开始。">
+<meta name="theme-color" content="#f1efe9">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+/* ============================================================
+   Tokens — change these first when adapting the direction
+   ============================================================ */
+:root {
+  --paper: #f1efe9;
+  --paper-2: #e8e4da;
+  --ink: #161614;
+  --muted: #6b675e;
+  --line: rgba(22, 22, 20, 0.18);
+  --line-strong: rgba(22, 22, 20, 0.55);
+  --grid: rgba(22, 22, 20, 0.09);
+  --accent: #1e4fd6;
+  --accent-soft: rgba(30, 79, 214, 0.1);
+  --on-accent: #ffffff;
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: 1440px;
+  --section: clamp(96px, 12vw, 160px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+::selection { background: var(--accent); color: var(--on-accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+h1, h2, h3, p, figure, dl, dd, dt { margin: 0; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -120px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.skip:focus { top: 12px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   Top bar
+   ============================================================ */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mark {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.mark span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  gap: clamp(16px, 2.6vw, 38px);
+  font-size: 13px;
+}
+
+.nav a {
+  position: relative;
+  padding-block: 4px;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s var(--ease);
+}
+
+.nav a:hover { color: var(--ink); }
+.nav a:hover::after { transform: scaleX(1); }
+
+.topbar__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* ============================================================
+   Side rails
+   ============================================================ */
+.rail {
+  position: fixed;
+  top: 50%;
+  z-index: 30;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  pointer-events: none;
+  user-select: none;
+}
+.rail--left { left: 14px; transform: translateY(-50%) rotate(180deg); }
+.rail--right { right: 14px; transform: translateY(-50%); }
+
+@media (max-width: 1279px) { .rail { display: none; } }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  scroll-margin-top: 64px;
+  padding-top: clamp(28px, 4vw, 48px);
+  padding-bottom: var(--section);
+}
+
+.hero__meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero__meta span:nth-child(2) { text-align: center; }
+.hero__meta span:nth-child(3) { text-align: right; }
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: end;
+  margin-top: clamp(32px, 5vw, 64px);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.hero h1 {
+  margin-top: clamp(18px, 2.4vw, 28px);
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 7vw, 6.4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero h1 > span { display: block; }
+
+.accent-underline {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 2px;
+  padding-bottom: 0.06em;
+}
+
+.lede {
+  max-width: 27em;
+  margin-top: clamp(20px, 3vw, 34px);
+  color: var(--muted);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.8;
+}
+
+.hero__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 38px);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero__cue svg {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  transition: transform 0.28s var(--ease);
+}
+.hero__cue:hover svg { transform: translateY(3px); }
+
+.hero__plate { height: clamp(420px, 68vh, 760px); }
+
+/* ============================================================
+   Plates
+   ============================================================ */
+.plate {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+.plate__canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  overflow: hidden;
+}
+
+.plate__canvas::before,
+.plate__canvas::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--line-strong);
+  pointer-events: none;
+  z-index: 1;
+}
+.plate__canvas::before { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.plate__canvas::after { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+.plate__canvas svg { width: 100%; height: 100%; }
+
+.plate figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--paper-2);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.plate text { font-family: var(--font-mono); letter-spacing: 0.1em; }
+.plate .t-label { font-size: 10px; fill: var(--muted); }
+.plate .t-strong { font-size: 11px; fill: var(--ink); }
+.plate .t-accent { font-size: 10px; fill: var(--accent); }
+.plate .t-big {
+  font-family: var(--font-display);
+  font-size: 54px;
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 0.8;
+  letter-spacing: 0;
+}
+
+/* ============================================================
+   Section heads
+   ============================================================ */
+.section {
+  padding-block: var(--section);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 64px;
+}
+
+.sec-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: end;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.sec-no {
+  padding-bottom: 9px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.sec-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.sec-meta {
+  padding-bottom: 9px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ============================================================
+   Work index
+   ============================================================ */
+.work-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-strong);
+}
+
+.work-index li { border-bottom: 1px solid var(--line); }
+
+.work-index a {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1.5fr) minmax(0, 0.7fr) minmax(0, 0.8fr) 80px 22px;
+  gap: 16px;
+  align-items: baseline;
+  padding: clamp(18px, 2.2vw, 26px) 0;
+}
+
+.wi-no {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.wi-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  transition: transform 0.32s var(--ease);
+}
+
+.wi-type, .wi-loc {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.wi-year {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.wi-arrow {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--muted);
+  transition: color 0.2s ease, transform 0.32s var(--ease);
+}
+
+.work-index a:hover .wi-title { transform: translateX(8px); }
+.work-index a:hover .wi-arrow { color: var(--accent); transform: translate(3px, -3px); }
+
+/* ============================================================
+   Project articles
+   ============================================================ */
+.projects { padding-bottom: var(--section); }
+
+.project {
+  scroll-margin-top: 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  gap: clamp(28px, 5vw, 80px);
+  padding-block: clamp(48px, 7vw, 96px);
+  border-top: 1px solid var(--line);
+}
+
+.project:first-child { border-top: 0; padding-top: 0; }
+
+.project__meta {
+  position: sticky;
+  top: 96px;
+  align-self: start;
+}
+
+.plate-no {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.project__meta h3 {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.project__meta dl {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px 12px;
+  margin-top: clamp(20px, 3vw, 32px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.project__meta dt {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 2px;
+}
+
+.project__meta dd { color: var(--ink); }
+
+.project__body { display: grid; gap: clamp(24px, 3vw, 36px); }
+
+.project__plate { aspect-ratio: 16 / 10; }
+
+.project__desc {
+  max-width: 36em;
+  font-size: clamp(16px, 1.15vw, 17px);
+  line-height: 1.8;
+}
+
+.project__outcome {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px;
+  max-width: 36em;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.project__outcome span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-top: 3px;
+}
+
+/* ============================================================
+   Impact
+   ============================================================ */
+.impact {
+  padding-block: clamp(72px, 10vw, 128px);
+  margin-inline: calc(50% - 50vw);
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 1px solid var(--ink);
+}
+
+.impact .sec-head { border-color: rgba(241, 239, 233, 0.2); }
+.impact .sec-no { color: #8aa4ff; }
+.impact .sec-meta { color: rgba(241, 239, 233, 0.56); }
+.impact .sec-head h2 { color: var(--paper); }
+
+.impact__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(241, 239, 233, 0.24);
+}
+
+.metric {
+  padding: clamp(22px, 2.6vw, 34px) clamp(16px, 2vw, 28px) 0 0;
+  border-right: 1px solid rgba(241, 239, 233, 0.16);
+}
+
+.metric:last-child { border-right: 0; }
+
+.metric__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.6vw, 5.4rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.metric__num .unit {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.26em;
+  letter-spacing: 0.1em;
+  color: rgba(241, 239, 233, 0.56);
+  vertical-align: 0.5em;
+}
+
+.metric__label {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(241, 239, 233, 0.56);
+}
+
+.metric p {
+  max-width: 100%;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(241, 239, 233, 0.72);
+}
+
+.impact__note {
+  margin-top: clamp(32px, 4vw, 48px);
+  padding-top: 14px;
+  border-top: 1px solid rgba(241, 239, 233, 0.16);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(241, 239, 233, 0.56);
+}
+
+/* ============================================================
+   Approach
+   ============================================================ */
+.approach__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+
+.principle {
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.principle:nth-child(2) { margin-top: 48px; }
+.principle:nth-child(3) { margin-top: 96px; }
+
+.principle h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.principle p {
+  max-width: 100%;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ============================================================
+   About
+   ============================================================ */
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.portrait-plate {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.portrait-plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 10vw, 8rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.portrait-plate .p-meta {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.portrait-plate .p-meta--top { top: 12px; }
+.portrait-plate .p-meta--bottom { bottom: 12px; }
+
+.portrait-plate svg {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 62%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  color: var(--line-strong);
+  opacity: 0.55;
+}
+
+.about__bio {
+  max-width: 38em;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.85;
+}
+
+.about__block { margin-top: clamp(28px, 4vw, 44px); }
+
+.about__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cv {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cv li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.cv .yr, .recognition .yr {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv .where, .recognition .what { color: var(--muted); }
+
+.recognition {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recognition li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+/* ============================================================
+   Contact
+   ============================================================ */
+.contact__headline {
+  max-width: 18em;
+  margin-top: 22px;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5.4vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.contact__mail {
+  display: inline-block;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.02em;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.contact__mail:hover { color: var(--accent); }
+
+.contact__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact__meta span { white-space: nowrap; }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.footer__word {
+  margin: clamp(24px, 3.5vw, 40px) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 16vw, 15rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ============================================================
+   Motion
+   ============================================================ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.hero__meta, .hero h1, .lede, .hero__cue, .hero__plate {
+  animation: rise 0.9s var(--ease) both;
+}
+.hero h1 { animation-delay: 0.06s; }
+.lede { animation-delay: 0.12s; }
+.hero__cue { animation-delay: 0.18s; }
+.hero__plate { animation-delay: 0.1s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .hero__meta, .hero h1, .lede, .hero__cue, .hero__plate { animation: none; }
+  .nav a, .nav a::after, .hero__cue svg, .wi-title, .wi-arrow, .contact__mail {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1100px) {
+  .hero__grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+  .hero__plate { height: clamp(400px, 62vh, 640px); }
+  .project { grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr); }
+}
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; align-items: start; }
+  .hero__plate { height: clamp(360px, 58vh, 560px); order: 2; }
+  .hero__text { order: 1; }
+  .sec-head { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; }
+  .project { grid-template-columns: 1fr; gap: 24px; }
+  .project__meta { position: static; }
+  .project__meta dl { grid-template-columns: 64px minmax(0, 1fr); }
+  .impact__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metric { padding-right: 20px; }
+  .metric:nth-child(2n) { border-right: 0; }
+  .metric:nth-child(n + 3) { border-top: 1px solid rgba(241, 239, 233, 0.16); margin-top: 2px; }
+  .approach__grid { grid-template-columns: 1fr 1fr; }
+  .principle:nth-child(3) { margin-top: 0; }
+  .about__grid { grid-template-columns: 1fr; }
+  .portrait-plate { max-width: 420px; }
+}
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+
+  .topbar__inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 12px 0;
+    row-gap: 0;
+  }
+
+  .topbar__meta { display: none; }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-top: 10px;
+    padding-block: 10px;
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .hero__meta { grid-template-columns: 1fr auto; }
+  .hero__meta span:nth-child(2) { display: none; }
+
+  .sec-head { grid-template-columns: 56px minmax(0, 1fr); }
+  .section, .project, .hero { scroll-margin-top: 112px; }
+  .sec-meta { grid-column: 2; text-align: left; padding-bottom: 0; }
+
+  .work-index a {
+    grid-template-columns: 30px minmax(0, 1fr) auto 18px;
+    gap: 10px;
+  }
+
+  .wi-type, .wi-loc { display: none; }
+
+  .project__outcome { grid-template-columns: 1fr; gap: 6px; }
+
+  .impact__grid { grid-template-columns: 1fr 1fr; }
+  .metric__num { font-size: clamp(2.4rem, 9vw, 3.4rem); }
+
+  .approach__grid { grid-template-columns: 1fr; gap: 36px; }
+  .principle:nth-child(2) { margin-top: 0; }
+
+  .cv li { grid-template-columns: 86px minmax(0, 1fr); }
+  .cv .where { grid-column: 2; }
+  .recognition li { grid-template-columns: 86px minmax(0, 1fr); }
+
+  .contact__meta { flex-direction: column; }
+}
+
+@media (max-width: 420px) {
+  .hero h1 { letter-spacing: -0.04em; }
+  .hero__plate { height: 420px; }
+  .footer__word { font-size: 38vw; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="rail rail--left" aria-hidden="true">Portfolio — 2026</div>
+<div class="rail rail--right" aria-hidden="true">Hangzhou · 30.2741° N</div>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="mark" href="#top">林壑 <span>Lin He / 建筑</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#works">作品</a>
+      <a href="#impact">影响</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <p class="topbar__meta"><span class="dot" aria-hidden="true"></span>杭州 · 可承接 2026 项目</p>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero__meta" aria-label="作品集信息">
+        <span>作品集 / Portfolio</span>
+        <span>2020—2026</span>
+        <span>杭州 · 30.2741° N</span>
+      </div>
+
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">建筑 / 室内 / 旧改</p>
+          <h1><span>在限制中，</span><span>造出<span class="accent-underline">余量</span>。</span></h1>
+          <p class="lede">我做建筑、室内与旧改，常驻杭州。项目大多不大，但都从场地上的一件具体事情开始：一棵树、一道墙、一段必须让出的路。</p>
+          <a class="hero__cue" href="#works">
+            向下看作品
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1v13M2.5 9.5 8 15l5.5-5.5" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </a>
+        </div>
+
+        <figure class="plate hero__plate">
+          <div class="plate__canvas">
+            <svg viewBox="0 0 800 1000" role="img" aria-labelledby="plate1-title" preserveAspectRatio="xMidYMid meet">
+              <title id="plate1-title">山脊图书馆剖面研究：两层阅读空间、屋檐与场地树木</title>
+              <defs>
+                <pattern id="p1-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <path d="M0 8 L8 0" stroke="var(--ink)" stroke-opacity=".26" stroke-width=".7"/>
+                </pattern>
+              </defs>
+
+              <rect x="34" y="34" width="732" height="932" fill="none" stroke="var(--line)" stroke-width="1"/>
+
+              <!-- ground -->
+              <line x1="64" y1="812" x2="736" y2="812" stroke="var(--ink)" stroke-width="1.4"/>
+              <rect x="64" y="812" width="672" height="96" fill="url(#p1-hatch)" opacity=".55"/>
+
+              <!-- building section -->
+              <rect x="140" y="372" width="470" height="16" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.2"/>
+              <rect x="160" y="388" width="430" height="424" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+              <line x1="610" y1="372" x2="654" y2="372" stroke="var(--ink)" stroke-width="1.2"/>
+
+              <!-- mezzanine slab -->
+              <rect x="160" y="600" width="272" height="10" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1"/>
+              <line x1="432" y1="605" x2="590" y2="605" stroke="var(--ink)" stroke-width=".7" stroke-dasharray="4 4"/>
+
+              <!-- columns -->
+              <g stroke="var(--ink)" stroke-width="1">
+                <line x1="210" y1="388" x2="210" y2="812"/>
+                <line x1="300" y1="388" x2="300" y2="812"/>
+                <line x1="390" y1="388" x2="390" y2="812"/>
+                <line x1="480" y1="388" x2="480" y2="812"/>
+                <line x1="560" y1="388" x2="560" y2="812"/>
+              </g>
+
+              <!-- bookshelves -->
+              <g stroke="var(--ink)" stroke-width=".7" opacity=".85">
+                <line x1="176" y1="430" x2="410" y2="430"/>
+                <line x1="176" y1="470" x2="410" y2="470"/>
+                <line x1="176" y1="510" x2="410" y2="510"/>
+                <line x1="176" y1="550" x2="410" y2="550"/>
+                <line x1="176" y1="590" x2="410" y2="590"/>
+                <line x1="240" y1="430" x2="240" y2="600"/>
+                <line x1="310" y1="430" x2="310" y2="600"/>
+                <line x1="376" y1="430" x2="376" y2="600"/>
+              </g>
+
+              <!-- glazing -->
+              <g stroke="var(--ink)" stroke-width=".6" opacity=".7">
+                <line x1="444" y1="400" x2="444" y2="590"/>
+                <line x1="468" y1="400" x2="468" y2="590"/>
+                <line x1="492" y1="400" x2="492" y2="590"/>
+                <line x1="516" y1="400" x2="516" y2="590"/>
+                <line x1="540" y1="400" x2="540" y2="590"/>
+                <line x1="564" y1="400" x2="564" y2="590"/>
+                <line x1="444" y1="480" x2="588" y2="480"/>
+              </g>
+
+              <!-- stair -->
+              <path d="M470 812 L470 784 H490 V756 H510 V728 H530 V700 H550 V672 H570 V644 H590"
+                    fill="none" stroke="var(--ink)" stroke-width="1"/>
+              <line x1="590" y1="644" x2="590" y2="605" stroke="var(--ink)" stroke-width=".8"/>
+
+              <!-- entrance -->
+              <line x1="390" y1="812" x2="390" y2="760" stroke="var(--paper)" stroke-width="6"/>
+              <line x1="390" y1="760" x2="446" y2="760" stroke="var(--ink)" stroke-width="1"/>
+              <line x1="446" y1="760" x2="446" y2="812" stroke="var(--ink)" stroke-width="1"/>
+
+              <!-- tree -->
+              <g stroke="var(--ink)" stroke-width=".9" fill="none">
+                <circle cx="680" cy="700" r="78"/>
+                <line x1="680" y1="778" x2="680" y2="812"/>
+                <path d="M680 700 L640 660 M680 700 L716 656 M680 700 L648 730 M680 700 L718 736 M680 700 L680 646"/>
+              </g>
+
+              <!-- dimension line -->
+              <g stroke="var(--accent)" stroke-width=".8">
+                <line x1="110" y1="372" x2="110" y2="812"/>
+                <line x1="103" y1="372" x2="117" y2="372"/>
+                <line x1="103" y1="812" x2="117" y2="812"/>
+                <line x1="103" y1="600" x2="117" y2="600"/>
+              </g>
+              <text x="98" y="604" transform="rotate(-90 98 604)" text-anchor="middle" class="t-accent">11.4 M</text>
+
+              <!-- datum -->
+              <line x1="120" y1="388" x2="736" y2="388" stroke="var(--accent)" stroke-width=".6" stroke-dasharray="2 6"/>
+
+              <!-- labels -->
+              <text x="64" y="82" class="t-strong">SECTION A–A</text>
+              <text x="176" y="466" class="t-label">READING ROOM</text>
+              <text x="64" y="846" class="t-label">GROUND</text>
+              <text x="636" y="640" class="t-label">TREE</text>
+              <text x="630" y="652" class="t-label" opacity="0"> </text>
+              <text x="720" y="120" text-anchor="end" class="t-big">01</text>
+
+              <!-- scale bar -->
+              <g stroke="var(--ink)" stroke-width=".8">
+                <line x1="600" y1="900" x2="720" y2="900"/>
+                <line x1="600" y1="895" x2="600" y2="905"/>
+                <line x1="660" y1="895" x2="660" y2="905"/>
+                <line x1="720" y1="895" x2="720" y2="905"/>
+              </g>
+              <text x="600" y="890" class="t-label">0</text>
+              <text x="660" y="890" class="t-label">5</text>
+              <text x="720" y="890" text-anchor="end" class="t-label">10 M</text>
+            </svg>
+          </div>
+          <figcaption><span>图版 01 · 山脊图书馆 剖面研究</span><span>1:200</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Index -->
+  <section class="section" id="works">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">01 / 05</span>
+        <h2>选中作品</h2>
+        <p class="sec-meta">2020—2026 / 3 个项目</p>
+      </header>
+
+      <ol class="work-index">
+        <li data-reveal style="--i:0">
+          <a href="#p1">
+            <span class="wi-no">01</span>
+            <span class="wi-title">溪口茶室</span>
+            <span class="wi-type">文化 · 新建</span>
+            <span class="wi-loc">浙江 · 溪口</span>
+            <span class="wi-year">2025</span>
+            <span class="wi-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li data-reveal style="--i:1">
+          <a href="#p2">
+            <span class="wi-no">02</span>
+            <span class="wi-title">山脊图书馆</span>
+            <span class="wi-type">公共 · 新建</span>
+            <span class="wi-loc">浙江 · 丽水</span>
+            <span class="wi-year">2024</span>
+            <span class="wi-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li data-reveal style="--i:2">
+          <a href="#p3">
+            <span class="wi-no">03</span>
+            <span class="wi-title">棉纺厂 3 号仓</span>
+            <span class="wi-type">旧改 · 文化</span>
+            <span class="wi-loc">杭州</span>
+            <span class="wi-year">2023</span>
+            <span class="wi-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 id="projects-title" class="sr-only">项目详情</h2>
+
+      <!-- P1 -->
+      <article class="project" id="p1">
+        <div class="project__meta" data-reveal>
+          <p class="plate-no">图版 02 · 平面研究</p>
+          <h3>溪口茶室</h3>
+          <dl>
+            <dt>年份</dt><dd>2025</dd>
+            <dt>类型</dt><dd>文化 · 新建</dd>
+            <dt>地点</dt><dd>浙江 · 溪口</dd>
+            <dt>规模</dt><dd>480 m²</dd>
+            <dt>角色</dt><dd>主创建筑师</dd>
+          </dl>
+        </div>
+        <div class="project__body">
+          <figure class="plate project__plate" data-reveal style="--i:1">
+            <div class="plate__canvas">
+              <svg viewBox="0 0 800 600" role="img" aria-labelledby="plate2-title" preserveAspectRatio="xMidYMid meet">
+                <title id="plate2-title">溪口茶室平面研究：狭长基地、操作台、长凳与临溪玻璃界面</title>
+                <defs>
+                  <pattern id="p2-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <path d="M0 7 L7 0" stroke="var(--ink)" stroke-opacity=".3" stroke-width=".7"/>
+                  </pattern>
+                </defs>
+
+                <rect x="24" y="24" width="752" height="552" fill="none" stroke="var(--line)"/>
+
+                <!-- site -->
+                <rect x="80" y="90" width="640" height="420" fill="none" stroke="var(--line-strong)" stroke-width=".8" stroke-dasharray="5 5"/>
+
+                <!-- stream -->
+                <g fill="none" stroke="var(--ink)" stroke-width=".7" opacity=".6">
+                  <path d="M70 512 C 190 496, 290 528, 410 512 S 630 496, 740 516"/>
+                  <path d="M70 530 C 190 514, 290 546, 410 530 S 630 514, 740 534"/>
+                  <path d="M70 548 C 190 532, 290 564, 410 548 S 630 532, 740 552"/>
+                </g>
+
+                <!-- building -->
+                <rect x="150" y="170" width="500" height="250" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+
+                <!-- counter -->
+                <rect x="190" y="210" width="280" height="36" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1"/>
+                <line x1="190" y1="228" x2="470" y2="228" stroke="var(--ink)" stroke-width=".6"/>
+
+                <!-- bench -->
+                <rect x="190" y="330" width="320" height="18" fill="none" stroke="var(--ink)" stroke-width="1"/>
+
+                <!-- core -->
+                <rect x="560" y="210" width="54" height="140" fill="url(#p2-hatch)" stroke="var(--ink)" stroke-width="1"/>
+
+                <!-- glass to stream -->
+                <line x1="150" y1="420" x2="650" y2="420" stroke="var(--ink)" stroke-width="1"/>
+                <g stroke="var(--ink)" stroke-width=".6" opacity=".7">
+                  <line x1="190" y1="414" x2="190" y2="426"/>
+                  <line x1="240" y1="414" x2="240" y2="426"/>
+                  <line x1="290" y1="414" x2="290" y2="426"/>
+                  <line x1="340" y1="414" x2="340" y2="426"/>
+                  <line x1="390" y1="414" x2="390" y2="426"/>
+                  <line x1="440" y1="414" x2="440" y2="426"/>
+                  <line x1="490" y1="414" x2="490" y2="426"/>
+                  <line x1="540" y1="414" x2="540" y2="426"/>
+                  <line x1="590" y1="414" x2="590" y2="426"/>
+                </g>
+
+                <!-- entry -->
+                <line x1="150" y1="290" x2="150" y2="340" stroke="var(--paper)" stroke-width="4"/>
+                <path d="M120 315 H146 M134 303 L146 315 L134 327" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+                <circle cx="150" cy="315" r="3" fill="var(--accent)"/>
+
+                <!-- trees -->
+                <g fill="none" stroke="var(--ink)" stroke-width=".8">
+                  <circle cx="104" cy="132" r="28"/>
+                  <circle cx="700" cy="140" r="32"/>
+                  <circle cx="690" cy="448" r="22"/>
+                  <line x1="104" y1="96" x2="104" y2="104"/>
+                  <line x1="104" y1="160" x2="104" y2="168"/>
+                  <line x1="700" y1="100" x2="700" y2="108"/>
+                  <line x1="690" y1="420" x2="690" y2="426"/>
+                </g>
+
+                <!-- north arrow -->
+                <g stroke="var(--ink)" stroke-width=".8" fill="none">
+                  <circle cx="710" cy="88" r="15"/>
+                  <path d="M710 76 L716 96 L710 91 L704 96 Z"/>
+                </g>
+                <text x="710" y="66" text-anchor="middle" class="t-strong">N</text>
+
+                <!-- dimensions -->
+                <g stroke="var(--accent)" stroke-width=".8">
+                  <line x1="150" y1="140" x2="650" y2="140"/>
+                  <line x1="150" y1="133" x2="150" y2="147"/>
+                  <line x1="650" y1="133" x2="650" y2="147"/>
+                  <line x1="108" y1="170" x2="108" y2="420"/>
+                  <line x1="101" y1="170" x2="115" y2="170"/>
+                  <line x1="101" y1="420" x2="115" y2="420"/>
+                </g>
+                <text x="400" y="130" text-anchor="middle" class="t-accent">12.0 M</text>
+                <text x="98" y="300" transform="rotate(-90 98 300)" text-anchor="middle" class="t-accent">4.2 M</text>
+
+                <!-- labels -->
+                <text x="196" y="202" class="t-label">TEA COUNTER</text>
+                <text x="196" y="322" class="t-label">BENCH</text>
+                <text x="70" y="492" class="t-label">STREAM</text>
+                <text x="120" y="352" class="t-label">ENTRY</text>
+                <text x="720" y="540" text-anchor="end" class="t-big">02</text>
+
+                <!-- scale -->
+                <g stroke="var(--ink)" stroke-width=".8">
+                  <line x1="600" y1="560" x2="720" y2="560"/>
+                  <line x1="600" y1="555" x2="600" y2="565"/>
+                  <line x1="660" y1="555" x2="660" y2="565"/>
+                  <line x1="720" y1="555" x2="720" y2="565"/>
+                </g>
+              </svg>
+            </div>
+            <figcaption><span>图版 02 · 溪口茶室 平面</span><span>1:100</span></figcaption>
+          </figure>
+          <p class="project__desc" data-reveal style="--i:2">茶馆落在溪边一块 12 米宽的狭长地上，北侧是一排老樟树。我们把建筑压到 4.2 米高，屋顶做成看溪的平台，室内只留一个操作台和一条长凳。</p>
+          <p class="project__outcome" data-reveal style="--i:3"><span>建成后</span>村里人开始把椅子搬到檐下。空间从室内延伸到了街上，也成了傍晚等渡船的地方。</p>
+        </div>
+      </article>
+
+      <!-- P2 -->
+      <article class="project" id="p2">
+        <div class="project__meta" data-reveal>
+          <p class="plate-no">图版 03 · 东立面</p>
+          <h3>山脊图书馆</h3>
+          <dl>
+            <dt>年份</dt><dd>2024</dd>
+            <dt>类型</dt><dd>公共 · 新建</dd>
+            <dt>地点</dt><dd>浙江 · 丽水</dd>
+            <dt>规模</dt><dd>1,850 m²</dd>
+            <dt>角色</dt><dd>方案主创</dd>
+          </dl>
+        </div>
+        <div class="project__body">
+          <figure class="plate project__plate" data-reveal style="--i:1">
+            <div class="plate__canvas">
+              <svg viewBox="0 0 800 600" role="img" aria-labelledby="plate3-title" preserveAspectRatio="xMidYMid meet">
+                <title id="plate3-title">山脊图书馆东立面：四层水平楼板、竖向遮阳构件与退进的入口</title>
+                <defs>
+                  <pattern id="p3-hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+                    <path d="M0 7 L7 0" stroke="var(--ink)" stroke-opacity=".3" stroke-width=".7"/>
+                  </pattern>
+                </defs>
+
+                <rect x="24" y="24" width="752" height="552" fill="none" stroke="var(--line)"/>
+
+                <!-- landscape -->
+                <path d="M60 470 Q 200 420 360 458 T 740 438" fill="none" stroke="var(--line-strong)" stroke-width=".8"/>
+                <g fill="none" stroke="var(--ink)" stroke-width=".8">
+                  <circle cx="92" cy="470" r="20"/>
+                  <line x1="92" y1="490" x2="92" y2="510"/>
+                  <circle cx="724" cy="456" r="16"/>
+                  <line x1="724" y1="472" x2="724" y2="510"/>
+                </g>
+
+                <!-- ground -->
+                <line x1="60" y1="510" x2="740" y2="510" stroke="var(--ink)" stroke-width="1.4"/>
+                <rect x="60" y="510" width="680" height="50" fill="url(#p3-hatch)" opacity=".5"/>
+
+                <!-- building -->
+                <rect x="110" y="120" width="580" height="390" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
+                <rect x="90" y="120" width="620" height="14" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.2"/>
+
+                <!-- slabs -->
+                <g fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1">
+                  <rect x="110" y="220" width="580" height="10"/>
+                  <rect x="110" y="320" width="580" height="10"/>
+                  <rect x="110" y="420" width="580" height="10"/>
+                </g>
+
+                <!-- fins -->
+                <g stroke="var(--ink)" stroke-width=".55" opacity=".55">
+                  <line x1="126" y1="134" x2="126" y2="510"/>
+                  <line x1="142" y1="134" x2="142" y2="510"/>
+                  <line x1="158" y1="134" x2="158" y2="510"/>
+                  <line x1="174" y1="134" x2="174" y2="510"/>
+                  <line x1="190" y1="134" x2="190" y2="510"/>
+                  <line x1="206" y1="134" x2="206" y2="510"/>
+                  <line x1="222" y1="134" x2="222" y2="510"/>
+                  <line x1="238" y1="134" x2="238" y2="510"/>
+                  <line x1="254" y1="134" x2="254" y2="510"/>
+                  <line x1="270" y1="134" x2="270" y2="510"/>
+                  <line x1="286" y1="134" x2="286" y2="510"/>
+                  <line x1="302" y1="134" x2="302" y2="510"/>
+                  <line x1="318" y1="134" x2="318" y2="510"/>
+                  <line x1="334" y1="134" x2="334" y2="510"/>
+                  <line x1="466" y1="134" x2="466" y2="510"/>
+                  <line x1="482" y1="134" x2="482" y2="510"/>
+                  <line x1="498" y1="134" x2="498" y2="510"/>
+                  <line x1="514" y1="134" x2="514" y2="510"/>
+                  <line x1="530" y1="134" x2="530" y2="510"/>
+                  <line x1="546" y1="134" x2="546" y2="510"/>
+                  <line x1="562" y1="134" x2="562" y2="510"/>
+                  <line x1="578" y1="134" x2="578" y2="510"/>
+                  <line x1="594" y1="134" x2="594" y2="510"/>
+                  <line x1="610" y1="134" x2="610" y2="510"/>
+                  <line x1="626" y1="134" x2="626" y2="510"/>
+                  <line x1="642" y1="134" x2="642" y2="510"/>
+                  <line x1="658" y1="134" x2="658" y2="510"/>
+                  <line x1="674" y1="134" x2="674" y2="510"/>
+                </g>
+
+                <!-- stair core -->
+                <rect x="560" y="134" width="86" height="376" fill="url(#p3-hatch)" stroke="var(--ink)" stroke-width="1"/>
+
+                <!-- entrance -->
+                <rect x="350" y="430" width="100" height="80" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1"/>
+                <line x1="400" y1="430" x2="400" y2="510" stroke="var(--ink)" stroke-width=".7"/>
+                <line x1="350" y1="430" x2="450" y2="430" stroke="var(--ink)" stroke-width="1.4"/>
+
+                <!-- dimension + levels -->
+                <g stroke="var(--accent)" stroke-width=".8">
+                  <line x1="714" y1="120" x2="714" y2="510"/>
+                  <line x1="707" y1="120" x2="721" y2="120"/>
+                  <line x1="707" y1="220" x2="721" y2="220"/>
+                  <line x1="707" y1="320" x2="721" y2="320"/>
+                  <line x1="707" y1="420" x2="721" y2="420"/>
+                  <line x1="707" y1="510" x2="721" y2="510"/>
+                </g>
+                <text x="724" y="118" class="t-accent">+12.600</text>
+                <text x="724" y="218" class="t-accent">+8.400</text>
+                <text x="724" y="318" class="t-accent">+4.200</text>
+                <text x="724" y="508" class="t-accent">±0.000</text>
+
+                <!-- labels -->
+                <text x="60" y="82" class="t-strong">EAST ELEVATION</text>
+                <text x="124" y="500" class="t-label">ENTRY</text>
+                <text x="720" y="540" text-anchor="end" class="t-big">03</text>
+              </svg>
+            </div>
+            <figcaption><span>图版 03 · 山脊图书馆 东立面</span><span>1:200</span></figcaption>
+          </figure>
+          <p class="project__desc" data-reveal style="--i:2">场地是一块向南滑落的坡地，高差 11 米。我们没有把坡推平，而是让阅读空间顺着等高线落下三层，每一层都有一段可以直接走出去的屋檐。</p>
+          <p class="project__outcome" data-reveal style="--i:3"><span>建成后</span>最高的那层成了村里孩子放学后的自习室；最低的那层，周末被用来放露天电影。</p>
+        </div>
+      </article>
+
+      <!-- P3 -->
+      <article class="project" id="p3">
+        <div class="project__meta" data-reveal>
+          <p class="plate-no">图版 04 · 轴测研究</p>
+          <h3>棉纺厂 3 号仓</h3>
+          <dl>
+            <dt>年份</dt><dd>2023</dd>
+            <dt>类型</dt><dd>旧改 · 文化</dd>
+            <dt>地点</dt><dd>杭州</dd>
+            <dt>规模</dt><dd>2,300 m²</dd>
+            <dt>角色</dt><dd>改造设计</dd>
+          </dl>
+        </div>
+        <div class="project__body">
+          <figure class="plate project__plate" data-reveal style="--i:1">
+            <div class="plate__canvas">
+              <svg viewBox="0 0 800 600" role="img" aria-labelledby="plate4-title" preserveAspectRatio="xMidYMid meet">
+                <title id="plate4-title">棉纺厂 3 号仓轴测研究：保留的锯齿形厂房与退开 60 厘米的新钢盒子</title>
+                <defs>
+                  <pattern id="p4-hatch" width="8" height="8" patternUnits="userSpaceOnUse">
+                    <path d="M0 8 L8 0" stroke="var(--ink)" stroke-opacity=".22" stroke-width=".7"/>
+                  </pattern>
+                </defs>
+
+                <rect x="24" y="24" width="752" height="552" fill="none" stroke="var(--line)"/>
+
+                <!-- setting-out lines -->
+                <g stroke="var(--line)" stroke-width=".6">
+                  <line x1="80" y1="540" x2="740" y2="540"/>
+                  <line x1="80" y1="520" x2="740" y2="520"/>
+                  <line x1="80" y1="500" x2="740" y2="500"/>
+                </g>
+
+                <!-- existing volume -->
+                <g fill="none" stroke="var(--ink)" stroke-width="1.1">
+                  <path d="M160 430 L520 250 L660 320 L300 500 Z"/>
+                  <path d="M160 260 L520 80 L660 150 L300 330 Z"/>
+                  <line x1="160" y1="430" x2="160" y2="260"/>
+                  <line x1="520" y1="250" x2="520" y2="80"/>
+                  <line x1="660" y1="320" x2="660" y2="150"/>
+                  <line x1="300" y1="500" x2="300" y2="330"/>
+                </g>
+
+                <!-- sawtooth roof along A'-B' -->
+                <g fill="none" stroke="var(--ink)" stroke-width=".9">
+                  <path d="M160 260 L280 200 L280 176 L160 236 Z"/>
+                  <path d="M280 200 L400 140 L400 116 L280 176 Z"/>
+                  <path d="M400 140 L520 80 L520 56 L400 116 Z"/>
+                </g>
+
+                <!-- new steel box -->
+                <g fill="none" stroke="var(--accent)" stroke-width="1.3">
+                  <path d="M340 400 L520 310 L600 350 L420 440 Z"/>
+                  <path d="M340 300 L520 210 L600 250 L420 340 Z"/>
+                  <line x1="340" y1="400" x2="340" y2="300"/>
+                  <line x1="520" y1="310" x2="520" y2="210"/>
+                  <line x1="600" y1="350" x2="600" y2="250"/>
+                  <line x1="420" y1="440" x2="420" y2="340"/>
+                </g>
+
+                <!-- demolition / clearance lines -->
+                <g fill="none" stroke="var(--ink)" stroke-width=".8" stroke-dasharray="5 5" opacity=".75">
+                  <line x1="300" y1="500" x2="660" y2="320"/>
+                  <line x1="380" y1="470" x2="380" y2="370"/>
+                  <line x1="460" y1="430" x2="460" y2="330"/>
+                </g>
+
+                <!-- dimension -->
+                <g stroke="var(--accent)" stroke-width=".8">
+                  <line x1="322" y1="414" x2="332" y2="409"/>
+                  <line x1="318" y1="410" x2="326" y2="418"/>
+                  <line x1="332" y1="418" x2="340" y2="410"/>
+                </g>
+                <text x="300" y="430" text-anchor="end" class="t-accent">600</text>
+
+                <!-- labels -->
+                <line x1="170" y1="470" x2="210" y2="450" stroke="var(--line-strong)" stroke-width=".7"/>
+                <text x="170" y="486" class="t-label">EXISTING 1978</text>
+                <line x1="560" y1="430" x2="520" y2="410" stroke="var(--accent)" stroke-width=".7"/>
+                <text x="566" y="446" class="t-accent">NEW INSERT 2023</text>
+                <text x="60" y="82" class="t-strong">AXONOMETRIC / 1:300</text>
+                <text x="720" y="540" text-anchor="end" class="t-big">04</text>
+              </svg>
+            </div>
+            <figcaption><span>图版 04 · 棉纺厂 3 号仓 轴测</span><span>1:300</span></figcaption>
+          </figure>
+          <p class="project__desc" data-reveal style="--i:2">3 号仓是 1978 年的锯齿形厂房，屋架还能用，但外墙已经酥了。我们保留了全部屋架和一半砖墙，把新加的部分做成一个独立的钢盒子，退开原有结构 60 厘米。</p>
+          <p class="project__outcome" data-reveal style="--i:3"><span>建成后</span>现在它是一个社区剧场。旧砖墙上没有做修补，新的钢盒子也没有藏起来，两种材料在同一个空间里各说各的。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="impact" id="impact" data-full-bleed>
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">02 / 05</span>
+        <h2>影响</h2>
+        <p class="sec-meta">数据截至 2026.11</p>
+      </header>
+
+      <div class="impact__grid">
+        <div class="metric" data-reveal style="--i:0">
+          <span class="metric__num">12<span class="unit">个</span></span>
+          <span class="metric__label">建成项目</span>
+          <p>2016—2026，其中 7 个为旧改。</p>
+        </div>
+        <div class="metric" data-reveal style="--i:1">
+          <span class="metric__num">38,000<span class="unit">m²</span></span>
+          <span class="metric__label">建成面积</span>
+          <p>含新建与改造，最大单体 4,600 m²。</p>
+        </div>
+        <div class="metric" data-reveal style="--i:2">
+          <span class="metric__num">3<span class="unit">个</span></span>
+          <span class="metric__label">旧改社区</span>
+          <p>仍在运营，最早的项目已使用 6 年。</p>
+        </div>
+        <div class="metric" data-reveal style="--i:3">
+          <span class="metric__num">2<span class="unit">项</span></span>
+          <span class="metric__label">行业奖项</span>
+          <p>2023、2025，小型公共建筑与旧改类别。</p>
+        </div>
+      </div>
+      <p class="impact__note">只统计已建成项目；方案、竞赛与未建成项目不计入。</p>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="section" aria-labelledby="approach-title">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">03 / 05</span>
+        <h2 id="approach-title">方法</h2>
+        <p class="sec-meta">三条工作原则</p>
+      </header>
+
+      <div class="approach__grid">
+        <div class="principle" data-reveal style="--i:0">
+          <h3>先读场地，再画图。</h3>
+          <p>每个项目的前两周只做一件事：把场地的限制写成清单——树根的位置、邻居的窗户、下午四点的光。清单越长，后面的图越简单。</p>
+        </div>
+        <div class="principle" data-reveal style="--i:1">
+          <h3>少一点，但准确。</h3>
+          <p>我们习惯先删掉 30% 的面积，再问剩下的能不能成立。一个 40 平方米的茶室如果能容纳 12 个人，就不做 60 平方米。</p>
+        </div>
+        <div class="principle" data-reveal style="--i:2">
+          <h3>建成不是终点。</h3>
+          <p>交付之后至少回访三次：第一次看怎么用，第二次看哪里坏，第三次看有没有人把它改成了别的用途。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">04 / 05</span>
+        <h2>关于</h2>
+        <p class="sec-meta">简历 / 奖项</p>
+      </header>
+
+      <div class="about__grid">
+        <figure class="portrait-plate" data-reveal aria-label="姓名图版，可替换为本人照片">
+          <div class="p-meta p-meta--top"><span>Portrait / 2026</span><span>Plate 05</span></div>
+          <span class="monogram" aria-hidden="true">林</span>
+          <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <circle cx="100" cy="100" r="82" stroke="currentColor" stroke-width=".8"/>
+            <line x1="100" y1="8" x2="100" y2="192" stroke="currentColor" stroke-width=".8"/>
+            <line x1="8" y1="100" x2="192" y2="100" stroke="currentColor" stroke-width=".8"/>
+          </svg>
+          <div class="p-meta p-meta--bottom"><span>Hangzhou</span><span>30.2741° N</span></div>
+        </figure>
+
+        <div>
+          <p class="about__bio" data-reveal>林壑，独立建筑师，2016 年毕业于中国美术学院建筑系。曾在上海的综合事务所工作四年，2020 年在杭州成立工作室。目前在做三个旧改项目，也在整理一份关于江南民居檐下空间的研究。</p>
+
+          <div class="about__block" data-reveal>
+            <p class="about__label"><span>经历 / CV</span><span>2013—2026</span></p>
+            <ul class="cv">
+              <li><span class="yr">2020—</span><span>主持建筑师</span><span class="where">林壑工作室 · 杭州</span></li>
+              <li><span class="yr">2016—2020</span><span>建筑师</span><span class="where">综合建筑事务所 · 上海</span></li>
+              <li><span class="yr">2013—2016</span><span>建筑学硕士</span><span class="where">中国美术学院 · 杭州</span></li>
+            </ul>
+          </div>
+
+          <div class="about__block" data-reveal>
+            <p class="about__label"><span>奖项 / Recognition</span><span>3 项</span></p>
+            <ul class="recognition">
+              <li><span class="yr">2025</span><span>江南建筑奖 · 小型公共建筑<span class="what"> — 溪口茶室</span></span></li>
+              <li><span class="yr">2023</span><span>浙江省旧改优秀案例<span class="what"> — 棉纺厂 3 号仓</span></span></li>
+              <li><span class="yr">2021</span><span>年度青年建筑师提名</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">05 / 05</span>
+        <h2>联系</h2>
+        <p class="sec-meta">合作 / 交流</p>
+      </header>
+
+      <div data-reveal>
+        <p class="eyebrow">有项目，或只是想聊聊</p>
+        <h2 class="contact__headline">写信给我。</h2>
+        <a class="contact__mail" href="mailto:hello@linhe.studio">hello@linhe.studio</a>
+      </div>
+
+      <div class="contact__meta" data-reveal>
+        <span>杭州 · 30.2741° N / 120.1551° E</span>
+        <span>杭州时间 <span data-clock>--:--</span></span>
+        <span>两个工作日内回复</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__word" aria-hidden="true">林壑</p>
+    <div class="footer__row">
+      <span>© <span data-year>2026</span> 林壑 · 杭州</span>
+      <span>建筑 / 室内 / 旧改</span>
+      <span>最后更新 2026.11</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-in"));
+  }
+
+  const clock = document.querySelector("[data-clock]");
+  if (clock) {
+    const format = new Intl.DateTimeFormat("zh-CN", {
+      timeZone: "Asia/Shanghai",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+    const tick = () => { clock.textContent = format.format(new Date()); };
+    tick();
+    setInterval(tick, 30000);
+  }
+
+  document.querySelectorAll("[data-year]").forEach((el) => {
+    el.textContent = String(new Date().getFullYear());
+  });
+</script>
+</body>
+</html>
