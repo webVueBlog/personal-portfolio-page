@@ -91,6 +91,8 @@ If the first three are not name → thesis → work, the hierarchy is wrong. If 
 
 - Open the file directly from `file://`; no network requests, no console errors.
 - `node scripts/check-portfolio.mjs index.html` exits 0.
+- `node scripts/self-test.mjs` prints `checker self-test passed`.
+- Gallery only: every `.plate__slot` is replaced by a real image (with `alt`) or intentionally kept as a typographic title card; no broken `img`.
 - Anchor IDs all exist; `#works`, `#impact`, `#about`, `#contact` land on the right section.
 - No external `src`/`href` except `mailto:`, `tel:`, and in-page `#`.
 - If images are used, they load from `assets/` with relative paths and have dimensions set.
