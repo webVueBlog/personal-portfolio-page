@@ -12,6 +12,8 @@ Every stack below is system-font only, so the page renders offline on macOS, Win
 
 **Idea:** the portfolio as a drawing set. The page is a stack of sheets: numbered, ruled, annotated, with plates instead of hero photos. Technical language does the decorative work.
 
+**Template:** `assets/portfolio-template.html`.
+
 ### Tokens
 
 ```css
@@ -70,6 +72,8 @@ Display is serif, large, tight (`letter-spacing: -0.03em`, `line-height: 0.98–
 
 **Idea:** the page steps back. Images own the viewport; type is small, precise, and placed like a gallery label.
 
+**Template:** `assets/portfolio-gallery.html`. The demo uses typographic plates; replace each `.plate__slot` with the user's image.
+
 ### Tokens
 
 ```css
@@ -122,6 +126,8 @@ One family, three weights. Display 48–96px, `letter-spacing: -0.04em`. Labels 
 **For:** interior designers, design strategists, curators, writers, small studios with a point of view.
 
 **Idea:** a printed profile. Warm paper, a serif voice, rules that behave like column edges, and small annotations that reward reading.
+
+**Template:** `assets/portfolio-editorial.html`.
 
 ### Tokens
 

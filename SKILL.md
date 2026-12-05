@@ -45,9 +45,9 @@ If a **required** field is missing, ask up to three questions in one round. If t
 
 Read [references/design-directions.md](references/design-directions.md) and pick one:
 
-- **Drawing Set** — architecture, landscape, industrial design. Warm concrete, drafting-blue annotations, serif display, diagram plates. Default when the person has drawings but few photos.
-- **Gallery** — photography, art, fashion, film. Image-led, near-white or near-black, grotesque type, full-bleed plates.
-- **Editorial** — interiors, design strategy, writing, curation. Warm paper, serif display, rules, side notes.
+- **Drawing Set** — architecture, landscape, industrial design. Warm concrete, drafting-blue annotations, serif display, diagram plates. Template: `assets/portfolio-template.html`. Default when the person has drawings but few photos.
+- **Gallery** — photography, art, fashion, film. Image-led, near-black, grotesque type, full-bleed plates. Template: `assets/portfolio-gallery.html`.
+- **Editorial** — interiors, design strategy, writing, curation. Warm paper, serif display, rules, side notes. Template: `assets/portfolio-editorial.html`.
 
 State the choice in one line before building: who it is for, the page's single job, the direction. If the brief strongly suggests another direction, design it — the presets are a floor, not a cage.
 
@@ -57,7 +57,7 @@ Read [references/content-model.md](references/content-model.md) for the field sc
 
 ### 4. Build from the template
 
-Copy `assets/portfolio-template.html` to the workspace as `<作品集>/<slug>/index.html` (or the path the user names). Keep the HTML self-contained; images are the only files that may sit beside it. Then:
+Copy the template that matches the direction — `assets/portfolio-template.html` (Drawing Set), `assets/portfolio-gallery.html` (Gallery), or `assets/portfolio-editorial.html` (Editorial) — to the workspace as `<作品集>/<slug>/index.html` (or the path the user names). Keep the HTML self-contained; images are the only files that may sit beside it. Then:
 
 1. Replace the `<title>`, meta description, `lang`, and all demo content.
 2. Adjust the `:root` tokens — palette, type stacks, spacing, accent — to the chosen direction. The template exposes every tunable as a custom property.
@@ -74,7 +74,7 @@ Read [references/qa-checklist.md](references/qa-checklist.md). Run the checker b
 node "<skill-dir>/scripts/check-portfolio.mjs" "<output>/index.html"
 ```
 
-Fix every error and review each warning. Then open the real page in a browser at 1440, 768, and 390 px: check the first viewport, horizontal overflow, nav anchors, keyboard focus, and reduced motion. Take a screenshot — full page if the browser supports it, otherwise section by section — and look at it before saying it is done. If a browser tool is unavailable, say the visual check was not run.
+Fix every error and review each warning. The checker itself can be tested with `node scripts/self-test.mjs` (clean page should pass, bad page should fail). Then open the real page in a browser at 1440, 768, and 390 px: check the first viewport, horizontal overflow, nav anchors, keyboard focus, and reduced motion. Take a screenshot — full page if the browser supports it, otherwise section by section — and look at it before saying it is done. If a browser tool is unavailable, say the visual check was not run.
 
 Deliver with:
 
@@ -105,9 +105,12 @@ Deliver with:
 
 ## Files in this skill
 
-- `assets/portfolio-template.html` — complete working template with demo content and inline SVG plates
+- `assets/portfolio-template.html` — Drawing Set template with demo content and inline SVG plates
+- `assets/portfolio-gallery.html` — Gallery template; typographic image slots to replace with the user's photography
+- `assets/portfolio-editorial.html` — Editorial template with sidenotes and inset diagrams
 - `references/design-directions.md` — three directions with tokens, type stacks, and layout signatures
 - `references/content-model.md` — fields, JSON example, section order variants, CJK notes
 - `references/copy-guide.md` — voice, formulas, weak-to-strong examples, microcopy
 - `references/qa-checklist.md` — visual, technical, content, and viewport checks
 - `scripts/check-portfolio.mjs` — static checker for external assets, sample content, a11y basics, anchors
+- `scripts/self-test.mjs` — verifies the checker accepts a clean page and rejects a bad one
