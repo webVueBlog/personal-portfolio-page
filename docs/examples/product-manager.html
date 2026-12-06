@@ -1,0 +1,445 @@
+<!doctype html>
+<!--
+  SAMPLE: Product manager portfolio example for the personal-portfolio-page skill.
+  The product manager, case studies and metrics are demo content, marked in the page footer.
+  Replace all of it before using this as a real portfolio.
+-->
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>林可 — 产品经理 / B2B SaaS</title>
+<meta name="description" content="林可，产品经理，常驻深圳。B2B SaaS 的增长、平台与商业化。">
+<meta name="theme-color" content="#fbfaf7">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root {
+  --paper: #fbfaf7;
+  --paper-2: #f1eee7;
+  --ink: #171717;
+  --muted: #6b6b66;
+  --line: rgba(23, 23, 23, 0.16);
+  --line-strong: rgba(23, 23, 23, 0.5);
+  --accent: #e14b2a;
+  --accent-soft: #fbe9e4;
+  --font-display: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --pad: clamp(20px, 4vw, 64px);
+  --max: 1400px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, dl, dd, dt { margin: 0; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.skip { position: absolute; left: var(--pad); top: -120px; z-index: 100; padding: 10px 14px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; }
+.skip:focus { top: 12px; }
+
+/* header */
+.site-head { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); }
+.site-head__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.brand { display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.brand span { font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: .16em; color: var(--muted); text-transform: uppercase; }
+.nav { display: flex; gap: clamp(16px, 2.6vw, 36px); font-size: 13px; color: var(--muted); }
+.nav a { position: relative; padding-block: 4px; transition: color .2s; }
+.nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .28s var(--ease); }
+.nav a:hover { color: var(--ink); }
+.nav a:hover::after { transform: scaleX(1); }
+.status { font-family: var(--font-mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+/* hero */
+.hero { padding-top: clamp(22px, 4vw, 44px); padding-bottom: clamp(56px, 8vw, 108px); }
+.hero__meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding-block: 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero__meta span:nth-child(2) { text-align: center; }
+.hero__meta span:nth-child(3) { text-align: right; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 80px); align-items: end; margin-top: clamp(30px, 5vw, 64px); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--line-strong); }
+.hero h1 { margin-top: clamp(18px, 2.2vw, 28px); font-family: var(--font-display); font-size: clamp(2.9rem, 6.4vw, 6.2rem); font-weight: 600; line-height: .96; letter-spacing: -.05em; text-wrap: balance; }
+.lede { max-width: 30em; margin-top: clamp(20px, 3vw, 32px); color: var(--muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.8; }
+.hero__cue { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(24px, 3vw, 36px); padding-bottom: 6px; border-bottom: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+.hero__cue svg { width: 14px; height: 14px; color: var(--accent); }
+
+/* memo */
+.memo { border: 1px solid var(--line); background: #fff; }
+.memo__head { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; border-top: 2px solid var(--accent); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.memo__body { padding: 18px 18px 20px; }
+.memo__body h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+.memo__rows { margin-top: 16px; border-top: 1px solid var(--line); }
+.memo__row { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.memo__row span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.memo__result { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; color: var(--accent); }
+
+/* section */
+.section { padding-block: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.sec-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
+.sec-no { padding-bottom: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); white-space: nowrap; }
+.sec-head h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.sec-meta { padding-bottom: 8px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: right; }
+
+/* notes */
+.note { padding-block: clamp(40px, 6vw, 76px); border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+.note:first-of-type { border-top: 0; padding-top: 0; }
+.note__head { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; }
+.note__no { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+.note__title { font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.note__year { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+.note__body { display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, .58fr); gap: clamp(24px, 4vw, 56px); margin-top: 20px; }
+.note__facts { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 12px; align-content: start; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+.note__facts dt { font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.decision { border: 1px solid var(--line); }
+.decision__row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
+.decision__row:last-child { border-bottom: 0; }
+.decision__row span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; border-top: 1px solid var(--line-strong); }
+.metrics div { padding: 12px 12px 0 0; border-right: 1px solid var(--line); }
+.metrics div:last-child { border-right: 0; }
+.metrics b { display: block; font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.6rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.metrics span { display: block; margin-top: 8px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* impact */
+.impact { padding-block: clamp(64px, 8vw, 112px); background: var(--paper-2); border-top: 1px solid var(--line); }
+.impact__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+.metric { padding: clamp(20px, 2.6vw, 32px) clamp(14px, 2vw, 26px) 0 0; border-right: 1px solid var(--line); }
+.metric:last-child { border-right: 0; }
+.metric b { display: block; font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4.8rem); font-weight: 600; line-height: .95; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.metric span { display: block; margin-top: 14px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+.metric p { max-width: 24em; margin-top: 8px; font-size: 12.5px; line-height: 1.7; color: var(--muted); }
+
+/* approach */
+.approach__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.principle { padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.principle:nth-child(2) { margin-top: 40px; }
+.principle:nth-child(3) { margin-top: 80px; }
+.principle h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.principle p { max-width: 32em; margin-top: 12px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+/* about */
+.about__grid { display: grid; grid-template-columns: minmax(0, .45fr) minmax(0, .55fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.about__bio { max-width: 38em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.85; }
+.about__bio + .about__bio { margin-top: 14px; }
+.about__label { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 9px; border-bottom: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cv { list-style: none; margin: 0; padding: 0; }
+.cv li { display: grid; grid-template-columns: 108px minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.cv .yr { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cv .where { color: var(--muted); }
+
+/* contact */
+.contact { padding-block: clamp(72px, 10vw, 132px); border-top: 1px solid var(--line); }
+.contact__headline { max-width: 12em; margin-top: 20px; font-family: var(--font-display); font-size: clamp(2.7rem, 6.6vw, 6rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+.contact__mail { display: inline-block; margin-top: clamp(22px, 3vw, 34px); padding-bottom: 6px; border-bottom: 2px solid var(--accent); font-family: var(--font-display); font-size: clamp(1.4rem, 3.2vw, 2.6rem); letter-spacing: -.02em; word-break: break-word; transition: color .2s; }
+.contact__mail:hover { color: var(--accent); }
+.contact__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: clamp(36px, 5vw, 56px); padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* footer */
+.footer { border-top: 1px solid var(--line); overflow: hidden; }
+.footer__word { margin: clamp(20px, 3vw, 40px) 0 0; font-family: var(--font-display); font-size: clamp(3.2rem, 13vw, 12rem); font-weight: 600; line-height: 1; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1px var(--line-strong); white-space: normal; overflow-wrap: anywhere; }
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.demo { color: var(--accent); }
+
+/* motion */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i,0) * 55ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.hero__meta, .hero h1, .lede, .hero__cue, .memo { animation: rise .9s var(--ease) both; }
+.hero h1 { animation-delay: .05s; }
+.lede { animation-delay: .1s; }
+.hero__cue { animation-delay: .15s; }
+.memo { animation-delay: .08s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .hero__meta, .hero h1, .lede, .hero__cue, .memo { animation: none; }
+  .nav a, .nav a::after, .contact__mail { transition: none; }
+}
+
+/* responsive */
+@media (max-width: 1000px) {
+  .hero__grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .note__body { grid-template-columns: 1fr; }
+  .about__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .site-head__in { flex-wrap: wrap; height: auto; padding-block: 12px 0; }
+  .status { display: none; }
+  .nav { order: 3; width: 100%; justify-content: space-between; margin-top: 10px; padding-block: 10px; border-top: 1px solid var(--line); }
+  .hero__meta { grid-template-columns: 1fr auto; }
+  .hero__meta span:nth-child(2) { display: none; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .memo { order: 2; }
+  .hero h1 { font-size: clamp(2.8rem, 12vw, 4.8rem); }
+  .sec-head { grid-template-columns: 48px minmax(0, 1fr); }
+  .sec-meta { grid-column: 2; text-align: left; padding-bottom: 0; }
+  .note__head { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; }
+  .note__body { gap: 20px; }
+  .impact__grid { grid-template-columns: 1fr 1fr; }
+  .metric:nth-child(2n) { border-right: 0; }
+  .metric:nth-child(n + 3) { border-top: 1px solid var(--line); margin-top: 2px; }
+  .approach__grid { grid-template-columns: 1fr; gap: 30px; }
+  .principle:nth-child(2), .principle:nth-child(3) { margin-top: 0; }
+  .cv li { grid-template-columns: 84px minmax(0, 1fr); }
+  .cv .where { grid-column: 2; }
+  .contact__meta { flex-direction: column; }
+}
+@media (max-width: 460px) {
+  .hero__meta span:nth-child(3) { display: none; }
+  .metrics { grid-template-columns: 1fr; }
+  .metrics div { border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .metrics div:last-child { border-bottom: 0; }
+  .footer__word { font-size: 26vw; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="#top">林可 <span>LIN KE / Product</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#notes">案例</a>
+      <a href="#impact">数据</a>
+      <a href="#method">方法</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <p class="status">Shenzhen · Open to PM Lead</p>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero__meta">
+        <span>产品 / B2B SaaS / 商业化</span>
+        <span>2018—2026</span>
+        <span>22.5431° N · 114.0579° E</span>
+      </div>
+
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">Product / Growth / Platform</p>
+          <h1>把模糊的问题，<br>做成能上线的<br>决定。</h1>
+          <p class="lede">做 B2B 产品，带过增长、平台和商业化。习惯先写问题，再写方案；先定取舍，再排优先级。</p>
+          <a class="hero__cue" href="#notes">
+            看案例
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1v13M2.5 9.5 8 15l5.5-5.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+
+        <aside class="memo">
+          <div class="memo__head"><span>Decision 01</span><span>2025 / Pricing</span></div>
+          <div class="memo__body">
+            <h3>把“按坐席收费”改成“按坐席 + 用量”。</h3>
+            <div class="memo__rows">
+              <div class="memo__row"><span>问题</span>大客户用不满坐席，小客户不敢签年约；续费时销售只能打折。</div>
+              <div class="memo__row"><span>选择</span>保留基础坐席费，把 API 调用和自动化任务拆成用量包；设置封顶。</div>
+              <div class="memo__row"><span>结果</span>ARPU 上升，低用量客户不再被坐席费吓走。</div>
+            </div>
+            <div class="memo__result"><span>ARPU +23%</span><span>Churn -1.8pp</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="notes">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">01 / 04</span>
+        <h2>案例笔记</h2>
+        <p class="sec-meta">2023—2025 / 3 个</p>
+      </header>
+
+      <article class="note" id="n1">
+        <div class="note__head" data-reveal>
+          <span class="note__no">01</span>
+          <h3 class="note__title">定价与打包</h3>
+          <span class="note__year">2025</span>
+        </div>
+        <div class="note__body">
+          <dl class="note__facts" data-reveal>
+            <dt>类型</dt><dd>商业化</dd>
+            <dt>角色</dt><dd>产品负责人</dd>
+            <dt>范围</dt><dd>定价 / 打包 / 迁移</dd>
+            <dt>周期</dt><dd>14 周</dd>
+          </dl>
+          <div data-reveal style="--i:1">
+            <div class="decision">
+              <div class="decision__row"><span>Context</span>三条产品线各自定价，销售在续费时用折扣换单；大客户和小客户都不满意。</div>
+              <div class="decision__row"><span>Options</span>统一按用量 / 统一按坐席 / 混合计费。前两者都会让一类客户涨价太多。</div>
+              <div class="decision__row"><span>Decision</span>坐席费保底，用量包分层，设置年度封顶；老客户 12 个月过渡价。</div>
+              <div class="decision__row"><span>Result</span>ARPU +23%，churn -1.8pp，销售折扣率下降 9 个百分点。</div>
+            </div>
+            <div class="metrics">
+              <div><b>+23%</b><span>ARPU</span></div>
+              <div><b>-1.8pp</b><span>Churn</span></div>
+              <div><b>12 个月</b><span>迁移期</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="note" id="n2">
+        <div class="note__head" data-reveal>
+          <span class="note__no">02</span>
+          <h3 class="note__title">自助 onboarding</h3>
+          <span class="note__year">2024</span>
+        </div>
+        <div class="note__body">
+          <dl class="note__facts" data-reveal>
+            <dt>类型</dt><dd>增长</dd>
+            <dt>角色</dt><dd>产品经理</dd>
+            <dt>范围</dt><dd>注册 / 激活 / 引导</dd>
+            <dt>周期</dt><dd>9 周</dd>
+          </dl>
+          <div data-reveal style="--i:1">
+            <div class="decision">
+              <div class="decision__row"><span>Context</span>新客户平均要 9 天才完成第一个工作流，销售和实施团队被大量基础问题占满。</div>
+              <div class="decision__row"><span>Options</span>做完整新手教程 / 做模板库 / 让客户直接导入现有数据。前两者都假设客户愿意先学。</div>
+              <div class="decision__row"><span>Decision</span>先做“导入现有数据 → 自动生成第一个工作流”，教程放在完成后出现。</div>
+              <div class="decision__row"><span>Result</span>激活率 +31%，time-to-value 从 9 天降到 3 天，实施工单下降 22%。</div>
+            </div>
+            <div class="metrics">
+              <div><b>+31%</b><span>Activation</span></div>
+              <div><b>9→3 天</b><span>Time to value</span></div>
+              <div><b>-22%</b><span>实施工单</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="note" id="n3">
+        <div class="note__head" data-reveal>
+          <span class="note__no">03</span>
+          <h3 class="note__title">开放平台</h3>
+          <span class="note__year">2023</span>
+        </div>
+        <div class="note__body">
+          <dl class="note__facts" data-reveal>
+            <dt>类型</dt><dd>平台</dd>
+            <dt>角色</dt><dd>产品经理</dd>
+            <dt>范围</dt><dd>API / 集成 / 生态</dd>
+            <dt>周期</dt><dd>6 个月</dd>
+          </dl>
+          <div data-reveal style="--i:1">
+            <div class="decision">
+              <div class="decision__row"><span>Context</span>客户提出 30 多个集成需求，团队没有人力逐个做；现有 API 文档缺失，合作伙伴接一次要两周。</div>
+              <div class="decision__row"><span>Options</span>全部自研 / 开放 API + 认证伙伴 / 只做头部 5 个集成。</div>
+              <div class="decision__row"><span>Decision</span>开放 API 和沙箱，先认证 6 家伙伴；内部只保留 3 个高频集成。</div>
+              <div class="decision__row"><span>Result</span>上线 40+ 集成，伙伴贡献收入 18%，API 接入时间从 2 周降到 3 天。</div>
+            </div>
+            <div class="metrics">
+              <div><b>40+</b><span>Integrations</span></div>
+              <div><b>18%</b><span>伙伴收入</span></div>
+              <div><b>3 天</b><span>接入时间</span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="impact" id="impact">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">02 / 04</span>
+        <h2>数据</h2>
+        <p class="sec-meta">演示档案</p>
+      </header>
+      <div class="impact__grid">
+        <div class="metric" data-reveal style="--i:0"><b>6</b><span>年产品经验</span><p>B2B SaaS，增长、平台与商业化。</p></div>
+        <div class="metric" data-reveal style="--i:1"><b>3</b><span>条产品线</span><p>从 0 到 1、增长与平台生态。</p></div>
+        <div class="metric" data-reveal style="--i:2"><b>40+</b><span>个集成</span><p>开放平台与认证伙伴。</p></div>
+        <div class="metric" data-reveal style="--i:3"><b>+31%</b><span>激活率</span><p>自助 onboarding 改版。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">03 / 04</span>
+        <h2>方法</h2>
+        <p class="sec-meta">三条工作原则</p>
+      </header>
+      <div class="approach__grid">
+        <div class="principle" data-reveal style="--i:0"><h3>先写问题。</h3><p>方案之前，先写清楚“谁在什么场景下卡住了”。问题写不准，后面的优先级都是假的。</p></div>
+        <div class="principle" data-reveal style="--i:1"><h3>让选择变简单。</h3><p>把选项、代价和默认值放在一张表里；让决策者看到取舍，而不是看完 30 页文档。</p></div>
+        <div class="principle" data-reveal style="--i:2"><h3>用结果收尾。</h3><p>上线不是结束。定义可验证的结果，留出回滚和迭代的空间，再决定下一步。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">04 / 04</span>
+        <h2>关于</h2>
+        <p class="sec-meta">简历 / 联系</p>
+      </header>
+      <div class="about__grid">
+        <div data-reveal>
+          <p class="about__bio">林可，产品经理，2018 年毕业于中山大学。做过 SaaS 的增长、平台和商业化，带过 6 人产品团队。</p>
+          <p class="about__bio">喜欢把复杂问题写成清楚的选项；也喜欢在上线后回到用户现场，看他们实际怎么用。</p>
+        </div>
+        <div data-reveal>
+          <p class="about__label"><span>经历 / CV</span><span>2018—2026</span></p>
+          <ul class="cv">
+            <li><span class="yr">2023—</span><span>产品负责人</span><span class="where">B2B SaaS · 深圳</span></li>
+            <li><span class="yr">2020—2023</span><span>高级产品经理</span><span class="where">企业服务 · 深圳</span></li>
+            <li><span class="yr">2018—2020</span><span>产品经理</span><span class="where">互联网公司 · 广州</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>有产品要做，或只是想聊聊</p>
+      <h2 class="contact__headline" data-reveal>写信给我。</h2>
+      <a class="contact__mail" href="mailto:hello@linke.pm" data-reveal>hello@linke.pm</a>
+      <div class="contact__meta" data-reveal>
+        <span>深圳 · 22.5431° N</span>
+        <span>通常两个工作日内回复</span>
+        <span>© <span data-year>2026</span> 林可</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__word" aria-hidden="true">LIN KE</p>
+    <div class="footer__row">
+      <span>产品 / B2B SaaS / 商业化</span>
+      <span>演示档案 · <span class="demo">非真实履历</span></span>
+      <span>最后更新 2026.11</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add("js");
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { entry.target.classList.add("is-in"); observer.unobserve(entry.target); }
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-in"));
+  }
+  document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+</script>
+</body>
+</html>

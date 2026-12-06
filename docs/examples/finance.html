@@ -1,0 +1,491 @@
+<!doctype html>
+<!--
+  SAMPLE: Finance portfolio example for the personal-portfolio-page skill.
+  The researcher, strategies and performance figures are demo data, clearly marked in the page.
+  Replace all of it before using this as a real investment track record.
+-->
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宋桁 — 量化研究 / 投资分析</title>
+<meta name="description" content="宋桁，量化研究员，常驻上海。多因子、交易成本与风险归因。">
+<meta name="theme-color" content="#f5f1e7">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root {
+  --paper: #f5f1e7;
+  --paper-2: #ebe5d7;
+  --ink: #151a20;
+  --navy: #0f1b2a;
+  --muted: #6b655a;
+  --line: rgba(21, 26, 32, 0.18);
+  --line-strong: rgba(21, 26, 32, 0.55);
+  --accent: #a75d2a;
+  --accent-soft: #f0e2d4;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --pad: clamp(20px, 4vw, 64px);
+  --max: 1420px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, dl, dd, dt, table { margin: 0; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.skip { position: absolute; left: var(--pad); top: -120px; z-index: 100; padding: 10px 14px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; }
+.skip:focus { top: 12px; }
+
+/* header */
+.site-head { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); }
+.site-head__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.brand { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-display); font-size: 21px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.brand span { font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+.nav { display: flex; gap: clamp(16px, 2.6vw, 36px); font-size: 13px; color: var(--muted); }
+.nav a { position: relative; padding-block: 4px; transition: color .2s; }
+.nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .28s var(--ease); }
+.nav a:hover { color: var(--ink); }
+.nav a:hover::after { transform: scaleX(1); }
+.status { font-family: var(--font-mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+/* hero */
+.hero { padding-top: clamp(22px, 4vw, 44px); padding-bottom: clamp(56px, 8vw, 108px); }
+.hero__meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding-block: 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hero__meta span:nth-child(2) { text-align: center; }
+.hero__meta span:nth-child(3) { text-align: right; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 80px); align-items: end; margin-top: clamp(30px, 5vw, 64px); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--line-strong); }
+.hero h1 { margin-top: clamp(18px, 2.2vw, 28px); font-family: var(--font-display); font-size: clamp(3rem, 7vw, 6.8rem); font-weight: 600; line-height: .98; letter-spacing: -.04em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { max-width: 30em; margin-top: clamp(20px, 3vw, 32px); color: var(--muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.8; }
+.hero__cue { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(24px, 3vw, 36px); padding-bottom: 6px; border-bottom: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+.hero__cue svg { width: 14px; height: 14px; color: var(--accent); }
+
+/* chart */
+.chart-card { border: 1px solid var(--line); background: #fffdf8; }
+.chart-card__head { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.chart-card__head b { color: var(--ink); font-weight: 500; }
+.chart-card svg { width: 100%; height: auto; }
+.chart-card__foot { display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* section */
+.section { padding-block: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.sec-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
+.sec-no { padding-bottom: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); white-space: nowrap; }
+.sec-head h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+.sec-meta { padding-bottom: 8px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: right; }
+
+/* table */
+.table-wrap { overflow-x: auto; border-top: 1px solid var(--line-strong); }
+table { width: 100%; border-collapse: collapse; min-width: 720px; }
+th, td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; }
+th { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
+td.name { font-family: var(--font-display); font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+.table-note { margin-top: 10px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+
+/* cases */
+.cases { border-top: 1px solid var(--line); }
+.case { padding-block: clamp(48px, 7vw, 92px); border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+.case:first-child { border-top: 0; padding-top: 0; }
+.case__grid { display: grid; grid-template-columns: minmax(0, .3fr) minmax(0, .7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.case__meta { position: sticky; top: 96px; }
+.case__no { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; color: var(--muted); }
+.case__meta h3 { margin-top: 8px; font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 600; line-height: 1.02; letter-spacing: -.03em; }
+.case__meta dl { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 7px 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; }
+.case__meta dt { font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.case__body { display: grid; gap: 22px; }
+.case__desc { max-width: 42em; font-size: clamp(16px, 1.15vw, 17px); line-height: 1.85; }
+.case__outcome { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.case__outcome span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; padding-top: 2px; }
+.figure { border: 1px solid var(--line); background: #fffdf8; }
+.figure svg { width: 100%; height: auto; }
+.figure figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 9px 11px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.note-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.note-grid div { background: var(--paper); padding: 14px; }
+.note-grid b { display: block; font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+.note-grid span { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* impact */
+.impact { padding-block: clamp(64px, 8vw, 112px); background: var(--navy); color: var(--paper); border-top: 1px solid var(--navy); }
+.impact .sec-no { color: #d8a879; }
+.impact .sec-head h2 { color: var(--paper); }
+.impact .sec-meta { color: rgba(245,241,231,.55); }
+.impact__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(245,241,231,.2); }
+.metric { padding: clamp(20px, 2.6vw, 32px) clamp(14px, 2vw, 26px) 0 0; border-right: 1px solid rgba(245,241,231,.16); }
+.metric:last-child { border-right: 0; }
+.metric b { display: block; font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4.8rem); font-weight: 500; line-height: .95; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.metric span { display: block; margin-top: 14px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: rgba(245,241,231,.58); }
+.metric p { max-width: 24em; margin-top: 8px; font-size: 12.5px; line-height: 1.7; color: rgba(245,241,231,.72); }
+
+/* approach */
+.approach__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.principle { padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.principle:nth-child(2) { margin-top: 40px; }
+.principle:nth-child(3) { margin-top: 80px; }
+.principle h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.1vw, 1.9rem); font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.principle p { max-width: 32em; margin-top: 12px; font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+/* about */
+.about__grid { display: grid; grid-template-columns: minmax(0, .45fr) minmax(0, .55fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.about__bio { max-width: 38em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.85; }
+.about__bio + .about__bio { margin-top: 14px; }
+.about__label { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 9px; border-bottom: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cv { list-style: none; margin: 0; padding: 0; }
+.cv li { display: grid; grid-template-columns: 108px minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.cv .yr { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cv .where { color: var(--muted); }
+
+/* contact */
+.contact { padding-block: clamp(72px, 10vw, 132px); border-top: 1px solid var(--line); }
+.contact__headline { max-width: 12em; margin-top: 20px; font-family: var(--font-display); font-size: clamp(2.6rem, 6.4vw, 5.8rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.contact__mail { display: inline-block; margin-top: clamp(22px, 3vw, 34px); padding-bottom: 6px; border-bottom: 2px solid var(--accent); font-family: var(--font-display); font-size: clamp(1.35rem, 3vw, 2.4rem); letter-spacing: -.02em; word-break: break-word; transition: color .2s; }
+.contact__mail:hover { color: var(--accent); }
+.contact__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: clamp(36px, 5vw, 56px); padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* footer */
+.footer { border-top: 1px solid var(--line); overflow: hidden; }
+.footer__word { margin: clamp(20px, 3vw, 40px) 0 0; font-family: var(--font-display); font-size: clamp(3.4rem, 13vw, 12rem); font-weight: 600; line-height: 1; letter-spacing: -.06em; white-space: normal; overflow-wrap: anywhere; }
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.demo { color: var(--accent); }
+
+/* motion */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i,0) * 55ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.hero__meta, .hero h1, .lede, .hero__cue, .chart-card { animation: rise .9s var(--ease) both; }
+.hero h1 { animation-delay: .05s; }
+.lede { animation-delay: .1s; }
+.hero__cue { animation-delay: .15s; }
+.chart-card { animation-delay: .08s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .hero__meta, .hero h1, .lede, .hero__cue, .chart-card { animation: none; }
+  .nav a, .nav a::after, .contact__mail { transition: none; }
+}
+
+/* responsive */
+@media (max-width: 1100px) {
+  .hero__grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .case__grid { grid-template-columns: minmax(0, .36fr) minmax(0, .64fr); }
+  .about__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .site-head__in { flex-wrap: wrap; height: auto; padding-block: 12px 0; }
+  .status { display: none; }
+  .nav { order: 3; width: 100%; justify-content: space-between; margin-top: 10px; padding-block: 10px; border-top: 1px solid var(--line); }
+  .hero__meta { grid-template-columns: 1fr auto; }
+  .hero__meta span:nth-child(2) { display: none; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .chart-card { order: 2; }
+  .hero h1 { font-size: clamp(2.9rem, 12vw, 4.8rem); }
+  .sec-head { grid-template-columns: 48px minmax(0, 1fr); }
+  .sec-meta { grid-column: 2; text-align: left; padding-bottom: 0; }
+  .case__grid { grid-template-columns: 1fr; gap: 24px; }
+  .case__meta { position: static; }
+  .case__meta dl { grid-template-columns: 64px minmax(0, 1fr); }
+  .impact__grid { grid-template-columns: 1fr 1fr; }
+  .metric:nth-child(2n) { border-right: 0; }
+  .metric:nth-child(n + 3) { border-top: 1px solid rgba(245,241,231,.16); margin-top: 2px; }
+  .approach__grid { grid-template-columns: 1fr; gap: 30px; }
+  .principle:nth-child(2), .principle:nth-child(3) { margin-top: 0; }
+  .cv li { grid-template-columns: 84px minmax(0, 1fr); }
+  .cv .where { grid-column: 2; }
+  .contact__meta { flex-direction: column; }
+}
+@media (max-width: 460px) {
+  .hero__meta span:nth-child(3) { display: none; }
+  .note-grid { grid-template-columns: 1fr; }
+  .footer__word { font-size: 28vw; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="#top">宋桁 <span>SONG HENG / Quant</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#track">业绩</a>
+      <a href="#research">研究</a>
+      <a href="#method">方法</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <p class="status">Shanghai / Hong Kong · 2026</p>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero__meta">
+        <span>量化 / 风险 / 组合</span>
+        <span>2017—2026</span>
+        <span>31.2304° N · 121.4737° E</span>
+      </div>
+
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">Quant Research / Portfolio</p>
+          <h1>先看风险，<br>再谈收益<em>。</em></h1>
+          <p class="lede">做量化研究和组合分析，关注风险预算、交易成本和策略容量。数字要能解释，回撤要能承受，策略要能持续。</p>
+          <a class="hero__cue" href="#track">
+            看业绩
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1v13M2.5 9.5 8 15l5.5-5.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+
+        <figure class="chart-card">
+          <div class="chart-card__head"><span>Strategy A / Equity</span><b>2021—2025</b></div>
+          <svg viewBox="0 0 720 320" role="img" aria-labelledby="fin-chart-title">
+            <title id="fin-chart-title">策略 A 的净值曲线与回撤示意</title>
+            <g stroke="var(--line)" stroke-width="1">
+              <line x1="48" y1="250" x2="680" y2="250"/>
+              <line x1="48" y1="190" x2="680" y2="190"/>
+              <line x1="48" y1="130" x2="680" y2="130"/>
+              <line x1="48" y1="70" x2="680" y2="70"/>
+            </g>
+            <g fill="none" stroke="var(--accent)" stroke-width="2">
+              <path d="M48 226 L96 214 L144 220 L192 198 L240 188 L288 196 L336 168 L384 154 L432 162 L480 132 L528 120 L576 126 L624 96 L672 82"/>
+            </g>
+            <g fill="var(--accent)" opacity=".28">
+              <rect x="180" y="250" width="10" height="24"/>
+              <rect x="330" y="250" width="10" height="18"/>
+              <rect x="470" y="250" width="10" height="28"/>
+              <rect x="610" y="250" width="10" height="14"/>
+            </g>
+            <g fill="var(--muted)" font-family="var(--font-mono)" font-size="9">
+              <text x="48" y="272">2021</text><text x="204" y="272">2022</text><text x="360" y="272">2023</text><text x="516" y="272">2024</text><text x="648" y="272">2025</text>
+              <text x="48" y="58">NAV</text>
+            </g>
+            <g fill="var(--muted)" font-family="var(--font-mono)" font-size="8">
+              <text x="48" y="306">drawdown</text>
+            </g>
+            <line x1="48" y1="250" x2="680" y2="250" stroke="var(--ink)" stroke-width="1"/>
+          </svg>
+          <div class="chart-card__foot"><span>演示数据 · 非真实业绩</span><span>Max DD -8.7%</span></div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="track">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">01 / 04</span>
+        <h2>业绩概览</h2>
+        <p class="sec-meta">演示数据 / 2021—2025</p>
+      </header>
+      <div class="table-wrap" data-reveal>
+        <table>
+          <thead><tr><th>策略</th><th>区间</th><th>CAGR</th><th>年化波动</th><th>Sharpe</th><th>最大回撤</th></tr></thead>
+          <tbody>
+            <tr><td class="name">A · 多因子权益</td><td class="num">2021—2025</td><td class="num">14.2%</td><td class="num">9.8%</td><td class="num">1.45</td><td class="num">-8.7%</td></tr>
+            <tr><td class="name">B · 低波红利</td><td class="num">2022—2025</td><td class="num">9.6%</td><td class="num">6.1%</td><td class="num">1.57</td><td class="num">-5.2%</td></tr>
+            <tr><td class="name">C · 小盘增强</td><td class="num">2023—2025</td><td class="num">18.4%</td><td class="num">14.7%</td><td class="num">1.25</td><td class="num">-12.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">演示数据；不含实盘归因、容量与交易成本明细。</p>
+    </div>
+  </section>
+
+  <section class="cases" id="research" aria-label="研究案例">
+    <article class="case" id="r1">
+      <div class="wrap case__grid">
+        <div class="case__meta" data-reveal>
+          <p class="case__no">Research 01</p>
+          <h3>多因子组合</h3>
+          <dl><dt>年份</dt><dd>2025</dd><dt>类型</dt><dd>权益 / 量化</dd><dt>角色</dt><dd>研究负责人</dd><dt>容量</dt><dd>约 $120M</dd></dl>
+        </div>
+        <div class="case__body" data-reveal style="--i:1">
+          <p class="case__desc">把 12 个候选因子收敛到 5 个，先看相关性，再看换手和容量。组合约束从“行业中性”改为“行业 + 风格暴露上限”，避免因子在单一风格上过度集中。</p>
+          <figure class="figure">
+            <svg viewBox="0 0 760 280" role="img" aria-labelledby="fin1-title">
+              <title id="fin1-title">多因子组合的行业与风格暴露约束示意</title>
+              <rect x="24" y="24" width="712" height="232" fill="none" stroke="var(--line)"/>
+              <g stroke="var(--line-strong)" stroke-width="1">
+                <line x1="72" y1="210" x2="712" y2="210"/>
+                <line x1="72" y1="60" x2="72" y2="210"/>
+              </g>
+              <g fill="var(--accent)" opacity=".75">
+                <rect x="100" y="170" width="34" height="40"/><rect x="154" y="146" width="34" height="64"/><rect x="208" y="158" width="34" height="52"/><rect x="262" y="126" width="34" height="84"/><rect x="316" y="150" width="34" height="60"/><rect x="370" y="112" width="34" height="98"/><rect x="424" y="138" width="34" height="72"/><rect x="478" y="160" width="34" height="50"/><rect x="532" y="132" width="34" height="78"/><rect x="586" y="152" width="34" height="58"/>
+              </g>
+              <g fill="var(--muted)" font-family="var(--font-mono)" font-size="9">
+                <text x="90" y="232">行业暴露</text>
+                <text x="72" y="50">权重</text>
+              </g>
+              <g fill="var(--ink)" font-family="var(--font-mono)" font-size="9">
+                <line x1="72" y1="120" x2="712" y2="120" stroke="var(--accent)" stroke-width=".8" stroke-dasharray="4 4"/>
+                <text x="620" y="114" fill="var(--accent)">cap</text>
+              </g>
+            </svg>
+            <figcaption><span>图 01 · 行业暴露约束</span><span>demo</span></figcaption>
+          </figure>
+          <p class="case__desc">组合年化换手控制在 2.8 倍以内；因子权重按月更新，使用 3 年滚动窗口估计协方差，避免短样本噪声。</p>
+          <p class="case__outcome"><span>结果</span>组合 Sharpe 1.45，最大回撤 -8.7%；容量测算约 $120M，超过后交易成本开始侵蚀超额。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="r2">
+      <div class="wrap case__grid">
+        <div class="case__meta" data-reveal>
+          <p class="case__no">Research 02</p>
+          <h3>交易成本模型</h3>
+          <dl><dt>年份</dt><dd>2024</dd><dt>类型</dt><dd>执行 / 成本</dd><dt>角色</dt><dd>模型开发</dd><dt>数据</dt><dd>3 年 tick</dd></dl>
+        </div>
+        <div class="case__body" data-reveal style="--i:1">
+          <p class="case__desc">用 3 年逐笔数据估计冲击成本，把“成交价差 + 机会成本 + 延迟”拆开。模型不追求预测单笔成交，而是给组合优化器一个可用的成本函数。</p>
+          <div class="note-grid">
+            <div><b>-18 bps</b><span>平均滑点</span></div>
+            <div><b>+6 pp</b><span>成交率</span></div>
+            <div><b>2.8×</b><span>年化换手</span></div>
+          </div>
+          <p class="case__desc">按流动性分层：大盘股用 VWAP 近似，小盘股加入参与率惩罚；在回测里把成本显式扣掉，而不是事后解释。</p>
+          <p class="case__outcome"><span>结果</span>相同信号下，组合净收益提升约 1.9%/年；执行团队用同一模型安排算法单。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="r3">
+      <div class="wrap case__grid">
+        <div class="case__meta" data-reveal>
+          <p class="case__no">Research 03</p>
+          <h3>风险归因</h3>
+          <dl><dt>年份</dt><dd>2023</dd><dt>类型</dt><dd>中台 / 风险</dd><dt>角色</dt><dd>产品与研究</dd><dt>覆盖</dt><dd>40 个组合</dd></dl>
+        </div>
+        <div class="case__body" data-reveal style="--i:1">
+          <p class="case__desc">把组合收益拆成市场、行业、风格、选股和交易成本五部分，日频生成归因报告。先统一数据口径，再让研究、投资和风控看同一张表。</p>
+          <figure class="figure">
+            <svg viewBox="0 0 760 280" role="img" aria-labelledby="fin3-title">
+              <title id="fin3-title">风险归因瀑布：市场、行业、风格、选股与成本</title>
+              <rect x="24" y="24" width="712" height="232" fill="none" stroke="var(--line)"/>
+              <g stroke="var(--line)" stroke-width="1"><line x1="64" y1="210" x2="716" y2="210"/></g>
+              <g fill="var(--accent)" opacity=".8">
+                <rect x="90" y="92" width="92" height="118"/><rect x="206" y="124" width="92" height="86"/><rect x="322" y="146" width="92" height="64"/><rect x="438" y="110" width="92" height="100"/>
+              </g>
+              <g fill="var(--muted)" opacity=".55"><rect x="554" y="186" width="92" height="24"/></g>
+              <g fill="var(--muted)" font-family="var(--font-mono)" font-size="9">
+                <text x="96" y="232">MARKET</text><text x="212" y="232">INDUSTRY</text><text x="328" y="232">STYLE</text><text x="444" y="232">SELECTION</text><text x="560" y="232">COST</text>
+              </g>
+              <g fill="var(--accent)" font-family="var(--font-mono)" font-size="9">
+                <text x="96" y="84">+5.8%</text><text x="212" y="116">+2.1%</text><text x="328" y="138">+1.2%</text><text x="444" y="102">+3.4%</text><text x="560" y="178">-0.6%</text>
+              </g>
+              <text x="64" y="56" fill="var(--muted)" font-family="var(--font-mono)" font-size="9">年度归因 / 演示</text>
+            </svg>
+            <figcaption><span>图 03 · 收益归因</span><span>daily / 5 factors</span></figcaption>
+          </figure>
+          <p class="case__outcome"><span>结果</span>40 个组合日频归因，3 分钟内跑完；研究、投资和风控开始引用同一套口径。</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="impact" id="impact">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">02 / 04</span>
+        <h2>数据</h2>
+        <p class="sec-meta">演示档案</p>
+      </header>
+      <div class="impact__grid">
+        <div class="metric" data-reveal style="--i:0"><b>8</b><span>年研究经验</span><p>权益、多因子与交易成本。</p></div>
+        <div class="metric" data-reveal style="--i:1"><b>3</b><span>条策略线</span><p>从研究到实盘，含容量评估。</p></div>
+        <div class="metric" data-reveal style="--i:2"><b>40</b><span>个组合归因</span><p>日频、五因子、统一口径。</p></div>
+        <div class="metric" data-reveal style="--i:3"><b>18 bps</b><span>滑点改善</span><p>相同信号下的平均交易成本。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">03 / 04</span>
+        <h2>方法</h2>
+        <p class="sec-meta">三条原则</p>
+      </header>
+      <div class="approach__grid">
+        <div class="principle" data-reveal style="--i:0"><h3>风险预算先行。</h3><p>先决定组合能承受多少回撤，再分配因子和行业权重。收益是结果，不是约束。</p></div>
+        <div class="principle" data-reveal style="--i:1"><h3>成本写进回测。</h3><p>交易成本不是事后解释项。换手、冲击和延迟在优化器里就扣掉，避免“纸面 alpha”。</p></div>
+        <div class="principle" data-reveal style="--i:2"><h3>容量决定规模。</h3><p>每个策略都给出容量曲线。超过容量后，超额收益会被成本吃掉，宁可少管一点。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">04 / 04</span>
+        <h2>关于</h2>
+        <p class="sec-meta">简历 / 联系</p>
+      </header>
+      <div class="about__grid">
+        <div data-reveal>
+          <p class="about__bio">宋桁，量化研究员，2017 年毕业于复旦大学金融学系。做过因子研究、组合构建和交易成本分析，现在负责权益量化研究。</p>
+          <p class="about__bio">偏好可解释的模型和可复现的回测；对“只在小样本里有效”的因子保持警惕。</p>
+        </div>
+        <div data-reveal>
+          <p class="about__label"><span>经历 / CV</span><span>2017—2026</span></p>
+          <ul class="cv">
+            <li><span class="yr">2021—</span><span>研究负责人</span><span class="where">资产管理 · 上海</span></li>
+            <li><span class="yr">2017—2021</span><span>量化研究员</span><span class="where">量化基金 · 香港</span></li>
+            <li><span class="yr">2013—2017</span><span>金融学本科</span><span class="where">复旦大学 · 上海</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>研究合作，或只是想聊聊</p>
+      <h2 class="contact__headline" data-reveal>写信给我。</h2>
+      <a class="contact__mail" href="mailto:hello@songheng.finance" data-reveal>hello@songheng.finance</a>
+      <div class="contact__meta" data-reveal>
+        <span>上海 · 31.2304° N</span>
+        <span>通常两个工作日内回复</span>
+        <span>© <span data-year>2026</span> 宋桁</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__word" aria-hidden="true">SONG HENG</p>
+    <div class="footer__row">
+      <span>量化 / 风险 / 组合</span>
+      <span>演示数据 · <span class="demo">非真实业绩</span></span>
+      <span>最后更新 2026.11</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add("js");
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { entry.target.classList.add("is-in"); observer.unobserve(entry.target); }
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-in"));
+  }
+  document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+</script>
+</body>
+</html>

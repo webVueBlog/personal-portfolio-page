@@ -6,13 +6,20 @@
 
 ## 在线示例
 
-三套模板对应三种设计方向：
+技能介绍站：<https://webvueblog.github.io/personal-portfolio-page/>
 
-- **Drawing Set**（建筑 / 工业 / 景观）：<https://webvueblog.github.io/personal-portfolio-page/>
-- **Gallery**（摄影 / 影像 / 艺术）：<https://webvueblog.github.io/personal-portfolio-page/gallery.html>
-- **Editorial**（室内 / 策略 / 写作 / 策展）：<https://webvueblog.github.io/personal-portfolio-page/editorial.html>
+六个行业样例（均为演示内容）：
 
-示例中的人物、项目、奖项和数据均为演示内容。
+| 行业 | 方向 | 页面 |
+|---|---|---|
+| 程序员 | Drawing Set / 技术档案 | [software-engineer.html](https://webvueblog.github.io/personal-portfolio-page/examples/software-engineer.html) |
+| 金融 | Editorial / 投资备忘 | [finance.html](https://webvueblog.github.io/personal-portfolio-page/examples/finance.html) |
+| 产品经理 | Memo / 案例笔记 | [product-manager.html](https://webvueblog.github.io/personal-portfolio-page/examples/product-manager.html) |
+| 建筑师 | Drawing Set / 图版 | [architect.html](https://webvueblog.github.io/personal-portfolio-page/examples/architect.html) |
+| 摄影师 | Gallery / 画册 | [photographer.html](https://webvueblog.github.io/personal-portfolio-page/examples/photographer.html) |
+| 室内设计师 | Editorial / 侧注 | [interior-designer.html](https://webvueblog.github.io/personal-portfolio-page/examples/interior-designer.html) |
+
+示例中的人物、项目、奖项、业绩数据和联系方式均为演示内容，页脚已标注。
 
 ## 它做什么
 
@@ -66,9 +73,17 @@ personal-portfolio-page/
 │   ├── check-portfolio.mjs       # 交付前静态检查
 │   └── self-test.mjs             # 检查器自测（干净页通过 / 坏页失败）
 └── docs/
-    ├── index.html                # Drawing Set 示例
-    ├── gallery.html              # Gallery 示例
-    └── editorial.html            # Editorial 示例
+    ├── index.html                # 技能介绍站（GitHub Pages 首页）
+    ├── gallery.html              # 旧版 Gallery 示例
+    ├── editorial.html            # 旧版 Editorial 示例
+    └── examples/
+        ├── software-engineer.html
+        ├── finance.html
+        ├── product-manager.html
+        ├── architect.html
+        ├── photographer.html
+        ├── interior-designer.html
+        └── assets/photographer/  # 摄影样例的本地图片
 ```
 
 ## 检查器

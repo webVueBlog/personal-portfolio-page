@@ -1,0 +1,536 @@
+<!doctype html>
+<!--
+  SAMPLE: Software engineer portfolio example for the personal-portfolio-page skill.
+  The engineer, projects, metrics and contact are demo content, clearly marked in the page footer.
+  Replace all of it before using this as a real portfolio.
+-->
+<html lang="zh-CN" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周启 — 后端工程师 / 分布式系统</title>
+<meta name="description" content="周启，后端工程师，常驻上海。支付、交易与基础设施系统。">
+<meta name="theme-color" content="#f2f0ea">
+<script>document.documentElement.classList.add("js");</script>
+<style>
+:root {
+  --paper: #f2f0ea;
+  --paper-2: #e8e5dc;
+  --ink: #121418;
+  --muted: #62666d;
+  --line: rgba(18, 20, 24, 0.16);
+  --line-strong: rgba(18, 20, 24, 0.55);
+  --accent: #2447d8;
+  --accent-soft: #e7ebff;
+  --panel: #101318;
+  --panel-ink: #e9e7df;
+  --panel-muted: #8d929a;
+  --font-display: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --pad: clamp(20px, 4vw, 64px);
+  --max: 1400px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.mono { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+.skip { position: absolute; left: var(--pad); top: -120px; z-index: 100; padding: 10px 14px; background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; }
+.skip:focus { top: 12px; }
+
+/* header */
+.site-head { position: sticky; top: 0; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--line); }
+.site-head__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.brand { display: flex; align-items: baseline; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.brand span { font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+.nav { display: flex; gap: clamp(16px, 2.6vw, 36px); font-size: 12px; color: var(--muted); }
+.nav a { position: relative; padding-block: 4px; transition: color .2s ease; }
+.nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .28s var(--ease); }
+.nav a:hover { color: var(--ink); }
+.nav a:hover::after { transform: scaleX(1); }
+.status { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.status i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+/* hero */
+.hero { padding-top: clamp(22px, 4vw, 44px); padding-bottom: clamp(56px, 8vw, 108px); }
+.hero__meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding-block: 10px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.hero__meta span:nth-child(2) { text-align: center; }
+.hero__meta span:nth-child(3) { text-align: right; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 80px); align-items: end; margin-top: clamp(30px, 5vw, 64px); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--line-strong); }
+.hero h1 { margin-top: clamp(18px, 2.2vw, 28px); font-family: var(--font-display); font-size: clamp(3.2rem, 7.6vw, 7.4rem); font-weight: 600; line-height: 0.94; letter-spacing: -0.055em; text-wrap: balance; }
+.lede { max-width: 30em; margin-top: clamp(20px, 3vw, 32px); color: var(--muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.8; }
+.hero__cue { display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(24px, 3vw, 36px); padding-bottom: 6px; border-bottom: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.13em; text-transform: uppercase; }
+.hero__cue svg { width: 14px; height: 14px; color: var(--accent); transition: transform .28s var(--ease); }
+.hero__cue:hover svg { transform: translateY(3px); }
+
+/* code card */
+.code-card { background: var(--panel); color: var(--panel-ink); border: 1px solid #242a33; overflow: hidden; }
+.code-card__head { display: flex; justify-content: space-between; gap: 16px; padding: 10px 14px; border-bottom: 1px solid rgba(233,231,223,.12); font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--panel-muted); }
+.code-card pre { padding: 18px 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.75; color: #d9dde5; }
+.code-card .k { color: #8aa4ff; }
+.code-card .s { color: #b8d4a8; }
+.code-card .c { color: #6e7681; }
+.code-card__foot { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid rgba(233,231,223,.12); font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--panel-muted); }
+.code-card__foot b { color: #a9c7a0; font-weight: 400; }
+
+/* section */
+.section { padding-block: clamp(64px, 8vw, 112px); border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.sec-head { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 20px; align-items: end; margin-bottom: clamp(28px, 4vw, 52px); }
+.sec-no { padding-bottom: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; color: var(--accent); white-space: nowrap; }
+.sec-head h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 600; line-height: 1; letter-spacing: -.04em; }
+.sec-meta { padding-bottom: 8px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-align: right; }
+
+/* index */
+.index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.index li { border-bottom: 1px solid var(--line); }
+.index a { display: grid; grid-template-columns: 56px minmax(0, 1.5fr) minmax(0, .7fr) minmax(0, .5fr) 76px 22px; gap: 16px; align-items: baseline; padding: clamp(18px, 2.3vw, 26px) 0; }
+.wi-no { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+.wi-title { font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2.4rem); font-weight: 600; letter-spacing: -.03em; transition: transform .32s var(--ease); }
+.wi-type, .wi-stack { font-size: 12px; color: var(--muted); }
+.wi-year { font-family: var(--font-mono); font-size: 11px; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wi-arrow { font-family: var(--font-mono); font-size: 15px; color: var(--muted); transition: color .2s, transform .32s var(--ease); }
+.index a:hover .wi-title { transform: translateX(8px); }
+.index a:hover .wi-arrow { color: var(--accent); transform: translate(3px, -3px); }
+
+/* cases */
+.cases { border-top: 1px solid var(--line); }
+.case { padding-block: clamp(48px, 7vw, 92px); border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+.case:first-child { border-top: 0; padding-top: 0; }
+.case__grid { display: grid; grid-template-columns: minmax(0, .3fr) minmax(0, .7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.case__meta { position: sticky; top: 96px; }
+.case__no { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; color: var(--muted); }
+.case__meta h3 { margin-top: 8px; font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 600; line-height: 1.02; letter-spacing: -.035em; }
+.case__meta dl { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 7px 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; }
+.case__meta dt { font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.case__body { display: grid; gap: 24px; }
+.case__desc { max-width: 42em; font-size: clamp(16px, 1.15vw, 17px); line-height: 1.85; }
+.case__desc + .case__desc { margin-top: -8px; }
+.case__outcome { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.case__outcome span { font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; padding-top: 2px; }
+.diagram { border: 1px solid var(--line); background: var(--paper-2); }
+.diagram svg { width: 100%; height: auto; }
+.diagram figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 9px 11px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* impact */
+.impact { padding-block: clamp(64px, 8vw, 112px); background: var(--panel); color: var(--panel-ink); border-top: 1px solid var(--panel); }
+.impact .sec-no { color: #8aa4ff; }
+.impact .sec-head h2 { color: var(--panel-ink); }
+.impact .sec-meta { color: var(--panel-muted); }
+.impact__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(233,231,223,.18); }
+.metric { padding: clamp(20px, 2.6vw, 32px) clamp(14px, 2vw, 26px) 0 0; border-right: 1px solid rgba(233,231,223,.14); }
+.metric:last-child { border-right: 0; }
+.metric b { display: block; font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4.8rem); font-weight: 500; line-height: .95; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.metric span { display: block; margin-top: 14px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: var(--panel-muted); }
+.metric p { max-width: 24em; margin-top: 8px; font-size: 12.5px; line-height: 1.7; color: rgba(233,231,223,.7); }
+
+/* stack */
+.stack__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); }
+.stack__col { padding-top: 16px; border-top: 1px solid var(--line-strong); }
+.stack__col h3 { font-family: var(--font-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+.stack__col ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.stack__col li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.stack__col small { font-family: var(--font-mono); font-size: 9px; color: var(--muted); letter-spacing: .08em; }
+
+/* about */
+.about__grid { display: grid; grid-template-columns: minmax(0, .45fr) minmax(0, .55fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.about__bio { max-width: 38em; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.85; }
+.about__bio + .about__bio { margin-top: 14px; }
+.about__block { margin-top: clamp(24px, 4vw, 40px); }
+.about__label { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 9px; border-bottom: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cv { list-style: none; margin: 0; padding: 0; }
+.cv li { display: grid; grid-template-columns: 104px minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.cv .yr { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cv .where { color: var(--muted); }
+.contact-list { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; color: var(--muted); }
+
+/* contact */
+.contact { padding-block: clamp(72px, 10vw, 132px); border-top: 1px solid var(--line); }
+.contact__headline { max-width: 12em; margin-top: 20px; font-family: var(--font-display); font-size: clamp(2.7rem, 6.6vw, 6rem); font-weight: 600; line-height: .95; letter-spacing: -.05em; }
+.contact__mail { display: inline-block; margin-top: clamp(22px, 3vw, 34px); padding-bottom: 6px; border-bottom: 2px solid var(--accent); font-family: var(--font-display); font-size: clamp(1.4rem, 3.2vw, 2.6rem); letter-spacing: -.02em; word-break: break-word; transition: color .2s; }
+.contact__mail:hover { color: var(--accent); }
+.contact__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 28px; margin-top: clamp(36px, 5vw, 56px); padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* footer */
+.footer { border-top: 1px solid var(--line); overflow: hidden; }
+.footer__word { margin: clamp(20px, 3vw, 40px) 0 0; font-family: var(--font-display); font-size: clamp(3.2rem, 13vw, 12rem); font-weight: 600; line-height: 1; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1px var(--line-strong); white-space: normal; overflow-wrap: anywhere; }
+.footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 16px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.demo { color: var(--accent); }
+
+/* motion */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i,0) * 55ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.hero__meta, .hero h1, .lede, .hero__cue, .code-card { animation: rise .9s var(--ease) both; }
+.hero h1 { animation-delay: .05s; }
+.lede { animation-delay: .1s; }
+.hero__cue { animation-delay: .15s; }
+.code-card { animation-delay: .08s; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .hero__meta, .hero h1, .lede, .hero__cue, .code-card { animation: none; }
+  .nav a, .nav a::after, .hero__cue svg, .wi-title, .wi-arrow, .contact__mail { transition: none; }
+}
+
+/* responsive */
+@media (max-width: 1100px) {
+  .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); gap: 40px; }
+  .case__grid { grid-template-columns: minmax(0, .36fr) minmax(0, .64fr); }
+  .about__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .site-head__in { flex-wrap: wrap; height: auto; padding-block: 12px 0; }
+  .status { display: none; }
+  .nav { order: 3; width: 100%; justify-content: space-between; margin-top: 10px; padding-block: 10px; border-top: 1px solid var(--line); }
+  .hero__meta { grid-template-columns: 1fr auto; }
+  .hero__meta span:nth-child(2) { display: none; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .code-card { order: 2; }
+  .hero h1 { font-size: clamp(2.9rem, 12vw, 4.8rem); }
+  .sec-head { grid-template-columns: 48px minmax(0, 1fr); }
+  .sec-meta { grid-column: 2; text-align: left; padding-bottom: 0; }
+  .index a { grid-template-columns: 32px minmax(0, 1fr) auto 18px; gap: 10px; }
+  .wi-type, .wi-stack { display: none; }
+  .case__grid { grid-template-columns: 1fr; gap: 24px; }
+  .case__meta { position: static; }
+  .case__meta dl { grid-template-columns: 64px minmax(0, 1fr); }
+  .impact__grid { grid-template-columns: 1fr 1fr; }
+  .metric:nth-child(2n) { border-right: 0; }
+  .metric:nth-child(n + 3) { border-top: 1px solid rgba(233,231,223,.14); margin-top: 2px; }
+  .stack__grid { grid-template-columns: 1fr; gap: 30px; }
+  .cv li { grid-template-columns: 84px minmax(0, 1fr); }
+  .cv .where { grid-column: 2; }
+  .contact__meta { flex-direction: column; }
+}
+@media (max-width: 460px) {
+  .hero__meta span:nth-child(3) { display: none; }
+  .code-card pre { font-size: 10.5px; }
+  .footer__word { font-size: 28vw; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-head">
+  <div class="site-head__in">
+    <a class="brand" href="#top">周启 <span>ZHOU QI / Backend</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#systems">系统</a>
+      <a href="#impact">数据</a>
+      <a href="#stack">技术栈</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <p class="status"><i aria-hidden="true"></i>Shanghai · Open to Staff+</p>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero__meta">
+        <span>后端 / 支付 / 基础设施</span>
+        <span>2016—2026</span>
+        <span>31.2304° N · 121.4737° E</span>
+      </div>
+
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">Backend / Distributed Systems</p>
+          <h1>把系统做小，<br>把边界画清。</h1>
+          <p class="lede">我写后端，主要做支付、交易和基础设施。习惯先把问题拆成可以验证的小块，再把复杂度留在边界之外。</p>
+          <a class="hero__cue" href="#systems">
+            看系统
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1v13M2.5 9.5 8 15l5.5-5.5" stroke="currentColor" stroke-width="1.2"/></svg>
+          </a>
+        </div>
+
+        <aside class="code-card" aria-label="清算服务代码片段">
+          <div class="code-card__head"><span>settler.go</span><span>Go 1.24</span></div>
+          <pre><code><span class="c">// daily settlement, idempotent by batch</span>
+<span class="k">func</span> (s *Settler) Run(ctx context.Context, day time.Time) <span class="k">error</span> {
+    batch, err := s.ledger.OpenBatch(ctx, day)
+    <span class="k">if</span> err != <span class="k">nil</span> { <span class="k">return</span> err }
+    <span class="k">defer</span> batch.Close()
+
+    <span class="k">return</span> s.pipeline.Process(ctx, batch)
+}
+
+<span class="c">// p99 38ms · 1.2M events/day</span></code></pre>
+          <div class="code-card__foot"><span><b>●</b> ci / passing</span><span>99.98% uptime</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="systems">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">01 / 04</span>
+        <h2>选中系统</h2>
+        <p class="sec-meta">2023—2025 / 3 个</p>
+      </header>
+
+      <ol class="index">
+        <li data-reveal style="--i:0"><a href="#s1"><span class="wi-no">01</span><span class="wi-title">清算引擎重构</span><span class="wi-type">支付平台</span><span class="wi-stack">Go · Kafka</span><span class="wi-year">2025</span><span class="wi-arrow" aria-hidden="true">↗</span></a></li>
+        <li data-reveal style="--i:1"><a href="#s2"><span class="wi-no">02</span><span class="wi-title">订单状态机</span><span class="wi-type">交易</span><span class="wi-stack">Java · Postgres</span><span class="wi-year">2024</span><span class="wi-arrow" aria-hidden="true">↗</span></a></li>
+        <li data-reveal style="--i:2"><a href="#s3"><span class="wi-no">03</span><span class="wi-title">可观测性平台</span><span class="wi-type">基础设施</span><span class="wi-stack">OTel · ClickHouse</span><span class="wi-year">2023</span><span class="wi-arrow" aria-hidden="true">↗</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cases" aria-label="系统案例">
+    <article class="case" id="s1">
+      <div class="wrap case__grid">
+        <div class="case__meta" data-reveal>
+          <p class="case__no">System 01</p>
+          <h3>清算引擎重构</h3>
+          <dl>
+            <dt>年份</dt><dd>2025</dd>
+            <dt>类型</dt><dd>支付平台</dd>
+            <dt>角色</dt><dd>主程</dd>
+            <dt>规模</dt><dd>3 services / 1.2M events/day</dd>
+          </dl>
+        </div>
+        <div class="case__body" data-reveal style="--i:1">
+          <p class="case__desc">原来的日终清算是一个 2,000 行的单进程脚本：读全量订单、按商户分组、写结果表。每天跑 6 小时，失败只能从头再来。先把“计算”和“落账”拆成两个阶段，再用批次号保证幂等。</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 300" role="img" aria-labelledby="se1-title">
+              <title id="se1-title">清算系统架构：订单服务写入事件总线，清算器分批处理并写入账本</title>
+              <rect x="24" y="24" width="712" height="252" fill="none" stroke="var(--line)"/>
+              <g fill="none" stroke="var(--ink)" stroke-width="1.2">
+                <rect x="52" y="86" width="130" height="56"/>
+                <rect x="228" y="86" width="130" height="56"/>
+                <rect x="404" y="86" width="130" height="56"/>
+                <rect x="580" y="86" width="120" height="56"/>
+                <path d="M182 114 H228 M358 114 H404 M534 114 H580"/>
+                <path d="M293 142 V220 H475 V142" stroke-dasharray="4 4"/>
+                <rect x="420" y="196" width="110" height="48"/>
+              </g>
+              <g fill="var(--muted)" font-family="var(--font-mono)" font-size="10">
+                <text x="64" y="118">ORDER API</text>
+                <text x="240" y="118">EVENT BUS</text>
+                <text x="416" y="118">SETTLER</text>
+                <text x="592" y="118">LEDGER</text>
+                <text x="432" y="224">IDEMPOTENT</text>
+              </g>
+              <g fill="var(--accent)" font-family="var(--font-mono)" font-size="9">
+                <text x="52" y="58">source</text>
+                <text x="580" y="58">target</text>
+                <text x="404" y="182">batch / retry</text>
+              </g>
+            </svg>
+            <figcaption><span>图 01 · 清算链路</span><span>event-driven</span></figcaption>
+          </figure>
+          <p class="case__desc">第二阶段按商户分片并行，单批失败只重跑该批；账本写入使用批次号去重，重复消费不会重复记账。灰度期间保留旧链路，按商户白名单逐步切换。</p>
+          <p class="case__outcome"><span>结果</span>日终清算从约 6 小时降到 38 分钟；失败重跑从“全量重来”变为单批重试，月度对账差异归零。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="s2">
+      <div class="wrap case__grid">
+        <div class="case__meta" data-reveal>
+          <p class="case__no">System 02</p>
+          <h3>订单状态机</h3>
+          <dl>
+            <dt>年份</dt><dd>2024</dd>
+            <dt>类型</dt><dd>交易</dd>
+            <dt>角色</dt><dd>后端负责人</dd>
+            <dt>规模</dt><dd>17 → 9 states</dd>
+          </dl>
+        </div>
+        <div class="case__body" data-reveal style="--i:1">
+          <p class="case__desc">订单服务积累了 17 个状态，状态之间的迁移散落在控制器、定时任务和消息消费者里。没有人能完整说清“已支付但未发货”一共有几条路径。先做的一件事是把状态迁移收敛到一个状态机包。</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 300" role="img" aria-labelledby="se2-title">
+              <title id="se2-title">订单状态收敛示意：17 个旧状态归并为 9 个状态</title>
+              <rect x="24" y="24" width="712" height="252" fill="none" stroke="var(--line)"/>
+              <g fill="none" stroke="var(--ink)" stroke-width="1.1">
+                <rect x="52" y="82" width="118" height="44"/><rect x="52" y="148" width="118" height="44"/><rect x="52" y="214" width="118" height="44"/>
+                <rect x="300" y="112" width="150" height="116"/>
+                <rect x="572" y="82" width="118" height="44"/><rect x="572" y="148" width="118" height="44"/><rect x="572" y="214" width="118" height="44"/>
+                <path d="M170 104 H300 M170 170 H300 M170 236 H300 M450 140 H572 M450 170 H572 M450 200 H572"/>
+              </g>
+              <g fill="var(--muted)" font-family="var(--font-mono)" font-size="9">
+                <text x="64" y="108">CREATED</text><text x="64" y="174">PAID</text><text x="64" y="240">SHIPPED</text>
+                <text x="584" y="108">CLOSED</text><text x="584" y="174">REFUNDED</text><text x="584" y="240">FAILED</text>
+                <text x="328" y="158">TRANSITION</text><text x="328" y="178">GUARD + EVENT</text>
+              </g>
+              <g fill="var(--accent)" font-family="var(--font-mono)" font-size="9">
+                <text x="300" y="96">single source of truth</text>
+                <text x="52" y="58">17 states</text><text x="572" y="58">9 states</text>
+              </g>
+            </svg>
+            <figcaption><span>图 02 · 状态收敛</span><span>single writer</span></figcaption>
+          </figure>
+          <p class="case__desc">9 个状态、23 条合法迁移，全部由一张表定义；控制器只负责鉴权和参数，定时任务只发事件。每个迁移带一个 guard，非法迁移直接拒绝并记录。</p>
+          <p class="case__outcome"><span>结果</span>线上状态相关事故下降 63%；新同学可以在半天内看懂完整生命周期。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="s3">
+      <div class="wrap case__grid">
+        <div class="case__meta" data-reveal>
+          <p class="case__no">System 03</p>
+          <h3>可观测性平台</h3>
+          <dl>
+            <dt>年份</dt><dd>2023</dd>
+            <dt>类型</dt><dd>基础设施</dd>
+            <dt>角色</dt><dd>核心开发</dd>
+            <dt>规模</dt><dd>20+ services</dd>
+          </dl>
+        </div>
+        <div class="case__body" data-reveal style="--i:1">
+          <p class="case__desc">服务数量从 6 个涨到 20 多个之后，排障靠“登录机器看日志”已经不可行。我们基于 OpenTelemetry 统一 trace、metric 和 log 的关联 ID，先把一次请求的完整路径串起来。</p>
+          <figure class="diagram">
+            <svg viewBox="0 0 760 300" role="img" aria-labelledby="se3-title">
+              <title id="se3-title">可观测性平台：服务通过 collector 汇聚 trace、metric、log</title>
+              <rect x="24" y="24" width="712" height="252" fill="none" stroke="var(--line)"/>
+              <g fill="none" stroke="var(--ink)" stroke-width="1.1">
+                <rect x="52" y="84" width="112" height="44"/><rect x="52" y="156" width="112" height="44"/><rect x="52" y="228" width="112" height="44"/>
+                <rect x="292" y="114" width="150" height="112"/>
+                <rect x="570" y="80" width="120" height="48"/><rect x="570" y="168" width="120" height="48"/>
+                <path d="M164 106 H292 M164 178 H292 M164 250 H292 M442 146 H570 M442 190 H570"/>
+              </g>
+              <g fill="var(--muted)" font-family="var(--font-mono)" font-size="9">
+                <text x="64" y="110">SERVICE A</text><text x="64" y="182">SERVICE B</text><text x="64" y="254">SERVICE C</text>
+                <text x="326" y="148">COLLECTOR</text><text x="326" y="168">OTLP / BATCH</text>
+                <text x="584" y="108">TRACE</text><text x="584" y="196">METRIC</text>
+              </g>
+              <g fill="var(--accent)" font-family="var(--font-mono)" font-size="9">
+                <text x="292" y="96">one trace_id</text>
+                <text x="570" y="58">query</text>
+              </g>
+            </svg>
+            <figcaption><span>图 03 · 可观测性链路</span><span>OTel</span></figcaption>
+          </figure>
+          <p class="case__desc">平台不要求业务改日志格式：collector 在边缘做字段补齐，trace_id 自动注入；告警从“机器 CPU”改成“用户请求的 p99 和错误率”。</p>
+          <p class="case__outcome"><span>结果</span>平均故障定位时间从 42 分钟降到 11 分钟；20+ 服务接入，告警噪音下降约一半。</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="impact" id="impact">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">02 / 04</span>
+        <h2>数据</h2>
+        <p class="sec-meta">演示档案</p>
+      </header>
+      <div class="impact__grid">
+        <div class="metric" data-reveal style="--i:0"><b>8</b><span>年后端经验</span><p>支付、交易、基础设施，主要用 Go / Java。</p></div>
+        <div class="metric" data-reveal style="--i:1"><b>38</b><span>分钟 / 日终清算</span><p>从约 6 小时降到 38 分钟，单批可重试。</p></div>
+        <div class="metric" data-reveal style="--i:2"><b>99.98%</b><span>核心链路可用性</span><p>过去 12 个月，支付与清算链路。</p></div>
+        <div class="metric" data-reveal style="--i:3"><b>20+</b><span>接入服务</span><p>统一 trace / metric / log 关联。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">03 / 04</span>
+        <h2>技术栈</h2>
+        <p class="sec-meta">常用，不是全部</p>
+      </header>
+      <div class="stack__grid">
+        <div class="stack__col" data-reveal style="--i:0">
+          <h3>Languages</h3>
+          <ul><li>Go <small>primary</small></li><li>Java <small>services</small></li><li>Python <small>tools</small></li><li>SQL <small>daily</small></li></ul>
+        </div>
+        <div class="stack__col" data-reveal style="--i:1">
+          <h3>Data / Messaging</h3>
+          <ul><li>PostgreSQL <small>ledger</small></li><li>Redis <small>cache</small></li><li>Kafka <small>events</small></li><li>ClickHouse <small>analytics</small></li></ul>
+        </div>
+        <div class="stack__col" data-reveal style="--i:2">
+          <h3>Infra</h3>
+          <ul><li>Kubernetes <small>runtime</small></li><li>Terraform <small>infra</small></li><li>OpenTelemetry <small>traces</small></li><li>GitHub Actions <small>ci</small></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <header class="sec-head" data-reveal>
+        <span class="sec-no">04 / 04</span>
+        <h2>关于</h2>
+        <p class="sec-meta">简历 / 联系</p>
+      </header>
+      <div class="about__grid">
+        <div data-reveal>
+          <p class="about__bio">周启，后端工程师，2016 年毕业于上海交通大学计算机系。做过交易平台、支付系统和基础设施，现在主要关注清算、账务和系统边界。</p>
+          <p class="about__bio">喜欢把复杂问题写成可以验证的小步骤，也喜欢把踩过的坑整理成团队能复用的文档。</p>
+          <div class="contact-list">
+            <span>EMAIL / hello@zhouqi.dev</span>
+            <span>GITHUB / github.com/zhouqi</span>
+            <span>LOCATION / 上海 · 可远程</span>
+          </div>
+        </div>
+        <div data-reveal>
+          <p class="about__label"><span>经历 / CV</span><span>2016—2026</span></p>
+          <ul class="cv">
+            <li><span class="yr">2022—</span><span>后端负责人</span><span class="where">支付平台 · 上海</span></li>
+            <li><span class="yr">2018—2022</span><span>高级后端工程师</span><span class="where">交易平台 · 杭州</span></li>
+            <li><span class="yr">2016—2018</span><span>后端工程师</span><span class="where">互联网公司 · 上海</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>有系统要修，或只是想聊聊</p>
+      <h2 class="contact__headline" data-reveal>写信给我。</h2>
+      <a class="contact__mail" href="mailto:hello@zhouqi.dev" data-reveal>hello@zhouqi.dev</a>
+      <div class="contact__meta" data-reveal>
+        <span>上海 · 31.2304° N</span>
+        <span>通常两个工作日内回复</span>
+        <span>© <span data-year>2026</span> 周启</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer__word" aria-hidden="true">ZHOU QI</p>
+    <div class="footer__row">
+      <span>后端 / 支付 / 基础设施</span>
+      <span>演示档案 · <span class="demo">非真实履历</span></span>
+      <span>最后更新 2026.11</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add("js");
+  const revealItems = document.querySelectorAll("[data-reveal]");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) { entry.target.classList.add("is-in"); observer.unobserve(entry.target); }
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-in"));
+  }
+  document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = String(new Date().getFullYear()); });
+</script>
+</body>
+</html>
