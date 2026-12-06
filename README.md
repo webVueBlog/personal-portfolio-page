@@ -74,8 +74,8 @@ personal-portfolio-page/
 │   └── self-test.mjs             # 检查器自测（干净页通过 / 坏页失败）
 └── docs/
     ├── index.html                # 技能介绍站（GitHub Pages 首页）
-    ├── gallery.html              # 旧版 Gallery 示例
-    ├── editorial.html            # 旧版 Editorial 示例
+    ├── gallery.html              # 旧链接，重定向到 examples/photographer.html
+    ├── editorial.html            # 旧链接，重定向到 examples/interior-designer.html
     └── examples/
         ├── software-engineer.html
         ├── finance.html
