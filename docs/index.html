@@ -6,6 +6,7 @@
 <html lang="zh-CN" data-zcode-design>
 <head>
 <meta charset="utf-8">
+<script>if (location.hash && "scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio Engine — 一个技能，六种职业的作品集</title>
 <meta name="description" content="personal-portfolio-page 是一个 ZCode skill：把简历和项目变成单文件、离线可用的个人作品集网站。六个行业示例，三种设计方向。">
@@ -242,6 +243,10 @@ h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
   .process { grid-template-columns: 1fr; }
   .footer__word { font-size: 27vw; }
 }
+</style>
+<style>
+.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
 </style>
 </head>
 <body>
@@ -578,6 +583,73 @@ h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
     });
     block.querySelector(".install__head").appendChild(btn);
   });
+</script>
+<script>
+  (() => {
+    function jumpToHash(instant = true) {
+      const id = location.hash.slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const header = document.querySelector('.site-head, .topbar');
+      const offset = (header ? header.getBoundingClientRect().height : 56) + 24;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      const behavior = instant ? 'auto' : 'smooth';
+      const root = document.documentElement;
+      const previous = instant ? root.style.scrollBehavior : '';
+      if (instant) root.style.scrollBehavior = 'auto';
+      window.scrollTo({ top, behavior });
+      if (instant) {
+        const restore = () => {
+          if (previous) root.style.scrollBehavior = previous;
+          else root.style.removeProperty('scroll-behavior');
+        };
+        ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((type) =>
+          window.addEventListener(type, restore, { once: true, passive: true })
+        );
+        setTimeout(restore, 1200);
+      }
+      window.dispatchEvent(new Event('pp:location'));
+    }
+    window.addEventListener('load', () => jumpToHash(true));
+    window.addEventListener('hashchange', () => jumpToHash(false));
+    if (document.readyState === 'complete') jumpToHash(true);
+    else setTimeout(() => jumpToHash(true), 0);
+  })();
+</script>
+<script>
+  (() => {
+    const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+    if (!links.length) return;
+    const targets = links.map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) })).filter((x) => x.el);
+    if (!targets.length) return;
+    let lastRun = 0;
+    function update() {
+      const header = document.querySelector('.site-head, .topbar');
+      const mid = window.scrollY + (header ? header.getBoundingClientRect().height : 56) + 24;
+      let current = null;
+      for (const item of targets) {
+        const top = item.el.offsetTop;
+        if (top <= mid + 8 && top + item.el.offsetHeight > mid + 8) { current = item.a; break; }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1].a;
+      links.forEach((a) => { if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    function schedule() {
+      const now = Date.now();
+      if (now - lastRun < 80) return;
+      lastRun = now;
+      update();
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('pp:location', update);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', update);
+    update();
+    setTimeout(update, 100);
+    setTimeout(update, 400);
+    setInterval(update, 700);
+  })();
 </script>
 </body>
 </html>

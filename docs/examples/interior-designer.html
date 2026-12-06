@@ -7,6 +7,7 @@
 <html lang="zh-CN" data-zcode-design>
 <head>
 <meta charset="utf-8">
+<script>if (location.hash && "scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>陈屿 — 室内设计 / 空间改造</title>
 <meta name="description" content="陈屿，室内设计师，常驻杭州。住宅、商业与旧空间改造。">
@@ -277,9 +278,20 @@ h1, h2, h3, p, figure, dl, dd, dt, blockquote { margin: 0; }
   .footer__word { font-size: 30vw; }
 }
 </style>
+<style>
+/* showcase utility: persistent return + active section */
+.footer{padding-bottom:64px}
+.showcase-back{position:fixed;left:16px;bottom:16px;z-index:80;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;background:var(--ink);color:var(--paper);border:1px solid var(--line-strong);box-shadow:0 4px 18px rgba(0,0,0,.14);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.showcase-back:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.showcase-back:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.nav a[aria-current="true"]{color:var(--ink)}
+.nav a[aria-current="true"]::after{transform:scaleX(1)}
+@media (max-width:520px){.showcase-back{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:44px;padding:0 13px;font-size:9px}.footer{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
+<a class="showcase-back" href="../index.html#examples" aria-label="返回全部案例">← 全部案例</a>
 
 <header class="site-head">
   <div class="site-head__in">
@@ -563,7 +575,7 @@ h1, h2, h3, p, figure, dl, dd, dt, blockquote { margin: 0; }
   <div class="wrap">
     <p class="footer__word" aria-hidden="true">陈屿</p>
     <div class="footer__row">
-      <a href="../index.html" style="text-decoration:underline">← 全部案例</a>
+      <a href="../index.html#examples" style="text-decoration:underline">← 全部案例</a>
       <span>室内 / 改造 / 住宅</span>
       <span>杭州 · 30.2741° N</span>
       <span>最后更新 2026.11</span>
@@ -592,6 +604,73 @@ h1, h2, h3, p, figure, dl, dd, dt, blockquote { margin: 0; }
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = String(new Date().getFullYear());
   });
+</script>
+<script>
+  (() => {
+    function jumpToHash(instant = true) {
+      const id = location.hash.slice(1);
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const header = document.querySelector('.site-head, .topbar');
+      const offset = (header ? header.getBoundingClientRect().height : 56) + 24;
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      const behavior = instant ? 'auto' : 'smooth';
+      const root = document.documentElement;
+      const previous = instant ? root.style.scrollBehavior : '';
+      if (instant) root.style.scrollBehavior = 'auto';
+      window.scrollTo({ top, behavior });
+      if (instant) {
+        const restore = () => {
+          if (previous) root.style.scrollBehavior = previous;
+          else root.style.removeProperty('scroll-behavior');
+        };
+        ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((type) =>
+          window.addEventListener(type, restore, { once: true, passive: true })
+        );
+        setTimeout(restore, 1200);
+      }
+      window.dispatchEvent(new Event('pp:location'));
+    }
+    window.addEventListener('load', () => jumpToHash(true));
+    window.addEventListener('hashchange', () => jumpToHash(false));
+    if (document.readyState === 'complete') jumpToHash(true);
+    else setTimeout(() => jumpToHash(true), 0);
+  })();
+</script>
+<script>
+  (() => {
+    const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+    if (!links.length) return;
+    const targets = links.map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) })).filter((x) => x.el);
+    if (!targets.length) return;
+    let lastRun = 0;
+    function update() {
+      const header = document.querySelector('.site-head, .topbar');
+      const mid = window.scrollY + (header ? header.getBoundingClientRect().height : 56) + 24;
+      let current = null;
+      for (const item of targets) {
+        const top = item.el.offsetTop;
+        if (top <= mid + 8 && top + item.el.offsetHeight > mid + 8) { current = item.a; break; }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = targets[targets.length - 1].a;
+      links.forEach((a) => { if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+    function schedule() {
+      const now = Date.now();
+      if (now - lastRun < 80) return;
+      lastRun = now;
+      update();
+    }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('pp:location', update);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', update);
+    update();
+    setTimeout(update, 100);
+    setTimeout(update, 400);
+    setInterval(update, 700);
+  })();
 </script>
 </body>
 </html>
