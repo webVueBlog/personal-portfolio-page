@@ -27,7 +27,7 @@ const clean = `<!doctype html>
 <a href="#main">跳到主要内容</a>
 <header></header>
 <nav aria-label="Main"></nav>
-<main id="main"><h1>Test</h1><p>Clean page.</p></main>
+<main id="main"><h1>Test</h1><p>Clean page. <a href="https://github.com/webVueBlog/personal-portfolio-page">Source</a></p></main>
 <footer></footer>
 <script>console.log("ok")</script>
 </body>
@@ -48,28 +48,38 @@ const bad = `<!doctype html>
 </body>
 </html>`;
 
-function run(file) {
-  return spawnSync(process.execPath, [checker, file], { encoding: "utf8" });
+function run(file, extraArgs = []) {
+  return spawnSync(process.execPath, [checker, file, ...extraArgs], { encoding: "utf8" });
 }
 
 try {
   const cleanFile = join(dir, "clean.html");
   const badFile = join(dir, "bad.html");
+  const sampleFile = join(dir, "sample.html");
   writeFileSync(cleanFile, clean);
   writeFileSync(badFile, bad);
+  writeFileSync(sampleFile, clean.replace("<h1>Test</h1>", "<h1>SAMPLE Test</h1>"));
 
   const cleanRun = run(cleanFile);
   const badRun = run(badFile);
+  const sampleDefaultRun = run(sampleFile);
+  const sampleAllowedRun = run(sampleFile, ["--allow-sample"]);
 
   const okClean = cleanRun.status === 0;
   const okBad = badRun.status !== 0 && /external resource|sample content|no matching id/i.test(badRun.stdout);
+  const okSampleDefault = sampleDefaultRun.status !== 0 && /sample content/i.test(sampleDefaultRun.stdout);
+  const okSampleAllowed = sampleAllowedRun.status === 0 && /skipped \(--allow-sample\)/i.test(sampleAllowedRun.stdout);
 
-  console.log(`clean page: exit ${cleanRun.status}`);
-  console.log(`bad page:   exit ${badRun.status}`);
-  if (!okClean || !okBad) {
+  console.log(`clean page:           exit ${cleanRun.status}`);
+  console.log(`bad page:             exit ${badRun.status}`);
+  console.log(`sample page (strict): exit ${sampleDefaultRun.status}`);
+  console.log(`sample page (flag):   exit ${sampleAllowedRun.status}`);
+  if (!okClean || !okBad || !okSampleDefault || !okSampleAllowed) {
     console.error("\nChecker self-test FAILED");
     if (!okClean) console.error(cleanRun.stdout);
     if (!okBad) console.error(badRun.stdout);
+    if (!okSampleDefault) console.error(sampleDefaultRun.stdout);
+    if (!okSampleAllowed) console.error(sampleAllowedRun.stdout);
     process.exit(1);
   }
   console.log("checker self-test passed");

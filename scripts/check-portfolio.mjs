@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 // Static pre-flight for a generated portfolio page. No dependencies.
-// Usage: node check-portfolio.mjs <path-to-index.html>
+// Usage: node check-portfolio.mjs <path-to-index.html> [--allow-sample]
+// --allow-sample is for the bundled templates and showcase pages, which keep
+// demo names on purpose. Structural and accessibility checks still run.
 
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 
-const path = process.argv[2];
-if (!path) {
-  console.error("Usage: node check-portfolio.mjs <path-to-index.html>");
+const args = process.argv.slice(2);
+const allowSample = args.includes("--allow-sample");
+const path = args.find((arg) => !arg.startsWith("--"));
+if (!path || args.includes("--help") || args.includes("-h")) {
+  console.error("Usage: node check-portfolio.mjs <path-to-index.html> [--allow-sample]");
   process.exit(2);
 }
 
@@ -61,10 +65,24 @@ if (h1Count > 1) report(warnings, "WARN", `${h1Count} <h1> elements; use one and
 
 // --- External dependencies (must work offline) ------------------------------
 
-const externalAttr = /\b(?:src|href|poster|srcset)\s*=\s*["']((?:https?:)?\/\/[^"']+)["']/gi;
+// Outgoing <a href="https://..."> links are allowed. Only assets that the
+// browser must load are treated as external dependencies.
+const externalAsset = /(?:^|\s)(?:src|poster)\s*=\s*["']((?:https?:)?\/\/[^"']+)["']/gi;
 let match;
-while ((match = externalAttr.exec(scrubbed))) {
+while ((match = externalAsset.exec(scrubbed))) {
   report(errors, "ERROR", `external resource: ${match[1]}`, match.index);
+}
+
+const externalSrcset = /(?:^|\s)srcset\s*=\s*["']([^"']*(?:https?:)?\/\/[^"']*)["']/gi;
+while ((match = externalSrcset.exec(scrubbed))) {
+  report(errors, "ERROR", `external srcset: ${match[1].slice(0, 120)}`, match.index);
+}
+
+// A canonical URL is metadata, not a resource. Stylesheets, icons, preloads
+// and manifests still have to be local.
+const externalLink = /<link\b(?![^>]*\brel\s*=\s*["']canonical["'])[^>]*\bhref\s*=\s*["']((?:https?:)?\/\/[^"']+)["'][^>]*>/gi;
+while ((match = externalLink.exec(scrubbed))) {
+  report(errors, "ERROR", `external <link>: ${match[1]}`, match.index);
 }
 
 const cssUrl = /(?:url\(|@import\s+)\s*["']?((?:https?:)?\/\/[^)"']+)/gi;
@@ -83,9 +101,24 @@ if (/\bfetch\s*\(|\bXMLHttpRequest\b/.test(scrubbed)) {
 
 const imgTags = scrubbed.match(/<img\b[^>]*>/gi) || [];
 for (const tag of imgTags) {
+  const at = scrubbed.indexOf(tag);
   if (!/\balt\s*=/i.test(tag)) {
-    const at = scrubbed.indexOf(tag);
     report(errors, "ERROR", `<img> without alt: ${tag.slice(0, 90)}`, at);
+  }
+  if (!/\bwidth\s*=/i.test(tag) || !/\bheight\s*=/i.test(tag)) {
+    report(warnings, "WARN", `<img> without width/height (layout shift): ${tag.slice(0, 90)}`, at);
+  }
+  const eager = /\bfetchpriority\s*=\s*["']high["']/i.test(tag) || /\bloading\s*=\s*["']eager["']/i.test(tag);
+  if (!eager && !/\bloading\s*=\s*["']lazy["']/i.test(tag)) {
+    report(warnings, "WARN", `<img> neither lazy nor high-priority: ${tag.slice(0, 90)}`, at);
+  }
+}
+
+const blankLinks = scrubbed.match(/<a\b[^>]*target\s*=\s*["']_blank["'][^>]*>/gi) || [];
+for (const tag of blankLinks) {
+  if (!/\brel\s*=\s*["'][^"']*\bnoopener\b/i.test(tag)) {
+    const at = scrubbed.indexOf(tag);
+    report(warnings, "WARN", `target="_blank" without rel="noopener": ${tag.slice(0, 90)}`, at);
   }
 }
 
@@ -166,12 +199,14 @@ const sampleTokens = [
   "示例",
 ];
 
-for (const token of sampleTokens) {
-  const re = new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-  let hit;
-  while ((hit = re.exec(html))) {
-    report(errors, "ERROR", `sample content left in page: "${token}"`, hit.index);
-    break;
+if (!allowSample) {
+  for (const token of sampleTokens) {
+    const re = new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+    let hit;
+    while ((hit = re.exec(html))) {
+      report(errors, "ERROR", `sample content left in page: "${token}"`, hit.index);
+      break;
+    }
   }
 }
 
@@ -188,6 +223,7 @@ try {
 
 for (const line of errors) console.log(line);
 for (const line of warnings) console.log(line);
+if (allowSample) console.log("sample content: skipped (--allow-sample)");
 
 const summary = `${errors.length} error(s), ${warnings.length} warning(s) — ${file}`;
 console.log(summary);

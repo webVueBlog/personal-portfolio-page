@@ -8,7 +8,7 @@ Every stack below is system-font only, so the page renders offline on macOS, Win
 
 ## 1. Drawing Set
 
-**For:** architects, landscape architects, industrial designers, urbanists — anyone whose work is communicated through drawings, plans, and built facts. Default when there are few or no photographs.
+**For:** architects, landscape architects, industrial designers, urbanists — and engineers or technical leads whose work is communicated through systems, diagrams, and measured outcomes. Default when there are few or no photographs.
 
 **Idea:** the portfolio as a drawing set. The page is a stack of sheets: numbered, ruled, annotated, with plates instead of hero photos. Technical language does the decorative work.
 
@@ -21,7 +21,7 @@ Every stack below is system-font only, so the page renders offline on macOS, Win
   --paper: #f1efe9;        /* warm concrete, never pure white */
   --paper-2: #e8e4da;      /* plate / inset surface */
   --ink: #161614;          /* never #000 */
-  --muted: #6b675e;
+  --muted: #5f5b53;
   --line: rgba(22, 22, 20, 0.18);
   --line-strong: rgba(22, 22, 20, 0.55);
   --accent: #1e4fd6;       /* drafting blue; the only chroma */
@@ -123,7 +123,7 @@ One family, three weights. Display 48–96px, `letter-spacing: -0.04em`. Labels 
 
 ## 3. Editorial
 
-**For:** interior designers, design strategists, curators, writers, small studios with a point of view.
+**For:** interior designers, design strategists, product managers, finance and research professionals, curators, writers, and small studios with a point of view.
 
 **Idea:** a printed profile. Warm paper, a serif voice, rules that behave like column edges, and small annotations that reward reading.
 
@@ -136,7 +136,7 @@ One family, three weights. Display 48–96px, `letter-spacing: -0.04em`. Labels 
   --paper: #f4f1ea;
   --paper-2: #ebe6dc;
   --ink: #1a1916;
-  --muted: #6d675c;
+  --muted: #605a50;
   --line: rgba(26, 25, 22, 0.2);
   --accent: #5a6b4a;        /* olive; swap for #8c3b2e oxblood if warmer */
   --on-accent: #ffffff;
@@ -181,9 +181,9 @@ Display serif 40–72px, `-0.025em`. Body 17–18px, `line-height: 1.6`, max 62c
 
 | Signal | Direction |
 |---|---|
-| Plans, sections, built work, few photos | Drawing Set |
+| Plans, sections, built work, system diagrams, few photos | Drawing Set |
 | Image archive is the main asset | Gallery |
-| Strong writing, process, interiors, curation | Editorial |
+| Strong writing, process, decisions, memos, interiors, curation | Editorial |
 | Person is early-career with 2–3 projects | Drawing Set or Editorial; go deeper on each project |
 | User explicitly wants dark | Use the dark variant of any direction, keep the accent discipline |
 | User supplies a brand palette | Keep the structure, replace tokens, verify contrast |

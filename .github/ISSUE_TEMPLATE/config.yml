@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/webVueBlog/personal-portfolio-page/security/advisories/new
+    about: 私下报告安全问题，不要公开提交可利用细节。
+  - name: Live showcase
+    url: https://webvueblog.github.io/personal-portfolio-page/
+    about: 先看六个行业示例和技能介绍。

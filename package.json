@@ -1,0 +1,16 @@
+{
+  "name": "personal-portfolio-page",
+  "version": "1.0.0",
+  "description": "ZCode skill for building distinctive single-file portfolio pages, with three design directions, a static checker, and six industry examples.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node scripts/self-test.mjs && node scripts/check-all.mjs",
+    "check": "node scripts/check-all.mjs",
+    "check:page": "node scripts/check-portfolio.mjs"
+  }
+}

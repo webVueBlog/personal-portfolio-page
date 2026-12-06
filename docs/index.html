@@ -8,8 +8,22 @@
 <meta charset="utf-8">
 <script>if (location.hash && "scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23121418'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%232f5bd7' stroke-width='4'/%3E%3Cpath d='M32 18v28' stroke='%23f2efe7' stroke-width='2'/%3E%3C/svg%3E">
 <title>Portfolio Engine — 一个技能，六种职业的作品集</title>
 <meta name="description" content="personal-portfolio-page 是一个 ZCode skill：把简历和项目变成单文件、离线可用的个人作品集网站。六个行业示例，三种设计方向。">
+<link rel="canonical" href="https://webvueblog.github.io/personal-portfolio-page/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Portfolio Engine — 一个技能，六种职业的作品集">
+<meta property="og:description" content="把简历和项目变成单文件、离线可用的作品集网站。三种设计方向，六个行业示例。">
+<meta property="og:url" content="https://webvueblog.github.io/personal-portfolio-page/">
+<meta property="og:image" content="https://webvueblog.github.io/personal-portfolio-page/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portfolio Engine — 一个技能，六种职业的作品集">
+<meta name="twitter:description" content="把简历和项目变成单文件、离线可用的作品集网站。">
+<meta name="twitter:image" content="https://webvueblog.github.io/personal-portfolio-page/assets/preview.jpg">
 <meta name="theme-color" content="#f2efe7">
 <script>document.documentElement.classList.add("js");</script>
 <style>
@@ -96,6 +110,7 @@ h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
 .spec--arch { background: #f1efe9; }
 .spec--arch .spec__plan { position: absolute; inset: 30px 12px 26px; opacity: .65; }
 .spec--photo { background: #151513; color: #f2efe8; }
+.spec--photo picture, .ex__visual--photo picture { display: contents; }
 .spec--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .64; }
 .spec--photo .spec__role, .spec--photo .spec__dir { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
 .spec--editorial { background: #f5f1e8; }
@@ -305,7 +320,7 @@ h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
           <a class="spec spec--pm" href="examples/product-manager.html">
             <span class="spec__arrow" aria-hidden="true">↗</span>
             <span class="spec__meter">ARPU +23%</span>
-            <span class="spec__role">产品经理</span><span class="spec__dir">Memo / 案例笔记</span>
+            <span class="spec__role">产品经理</span><span class="spec__dir">Editorial / 决策笔记</span>
           </a>
           <a class="spec spec--arch" href="examples/architect.html">
             <span class="spec__arrow" aria-hidden="true">↗</span>
@@ -315,7 +330,10 @@ h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
             <span class="spec__role">建筑师</span><span class="spec__dir">Drawing Set / 图版</span>
           </a>
           <a class="spec spec--photo" href="examples/photographer.html">
-            <img src="examples/assets/photographer/p-04.jpg" alt="" aria-hidden="true">
+            <picture>
+              <source type="image/avif" srcset="examples/assets/photographer/p-04-900.avif 900w, examples/assets/photographer/p-04-1600.avif 1600w" sizes="(min-width: 900px) 360px, 100vw">
+              <img src="examples/assets/photographer/p-04.jpg" alt="" aria-hidden="true" width="1600" height="1060" loading="lazy" decoding="async">
+            </picture>
             <span class="spec__arrow" aria-hidden="true">↗</span>
             <span class="spec__role">摄影师</span><span class="spec__dir">Gallery / 画册</span>
           </a>
@@ -393,7 +411,7 @@ h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
         <a class="ex" href="examples/product-manager.html" data-reveal style="--i:2">
           <div class="ex__visual ex__visual--pm" aria-hidden="true"><b>ARPU +23%</b><i></i><i></i><i></i></div>
           <div class="ex__body">
-            <div class="ex__top"><span>Product</span><b>Memo</b></div>
+            <div class="ex__top"><span>Product</span><b>Editorial</b></div>
             <h3>林可 · 产品经理</h3>
             <p>问题、选项、决定、结果。把产品案例写成可以复盘的决策记录。</p>
             <span class="ex__link"><span>查看页面</span><span>↗</span></span>
@@ -413,7 +431,10 @@ h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
         </a>
 
         <a class="ex" href="examples/photographer.html" data-reveal style="--i:4">
-          <div class="ex__visual ex__visual--photo"><img src="examples/assets/photographer/p-04.jpg" alt="黄昏时分，两个人坐在海边的长椅上" loading="lazy"><span>Fig. 01 / 逆光</span></div>
+          <div class="ex__visual ex__visual--photo"><picture>
+              <source type="image/avif" srcset="examples/assets/photographer/p-04-900.avif 900w, examples/assets/photographer/p-04-1600.avif 1600w" sizes="(min-width: 900px) 360px, 100vw">
+              <img src="examples/assets/photographer/p-04.jpg" alt="黄昏时分，两个人坐在海边的长椅上" width="1600" height="1060" loading="lazy" decoding="async">
+            </picture><span>Fig. 01 / 逆光</span></div>
           <div class="ex__body">
             <div class="ex__top"><span>Photography</span><b>Gallery</b></div>
             <h3>沈砚 · 摄影师</h3>
@@ -466,7 +487,7 @@ h1, h2, h3, p, figure, dl, dd, dt, pre { margin: 0; }
           <div class="roles" role="group" aria-label="选择职业">
             <button class="role" type="button" data-role="程序员" data-direction="Drawing Set，技术档案感" aria-pressed="false">程序员</button>
             <button class="role" type="button" data-role="量化研究员" data-direction="Editorial，投资备忘感" aria-pressed="false">金融</button>
-            <button class="role" type="button" data-role="产品经理" data-direction="Memo，案例笔记感" aria-pressed="false">产品经理</button>
+            <button class="role" type="button" data-role="产品经理" data-direction="Editorial，决策笔记感" aria-pressed="false">产品经理</button>
             <button class="role" type="button" data-role="建筑师" data-direction="Drawing Set，图纸语言" aria-pressed="false">建筑师</button>
             <button class="role" type="button" data-role="摄影师" data-direction="Gallery，画册感" aria-pressed="false">摄影师</button>
             <button class="role" type="button" data-role="室内设计师" data-direction="Editorial，侧注和项目随笔" aria-pressed="false">室内设计师</button>

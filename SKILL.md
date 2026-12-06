@@ -1,6 +1,6 @@
 ---
 name: personal-portfolio-page
-description: Build a distinctive, production-quality single-page portfolio for an architect, designer, photographer, artist, or any creative professional. Use whenever the user asks for a personal website, portfolio, 作品集, 个人主页, studio/about page, or wants to turn a CV, project list, or case studies into a web page — even when they never say "portfolio" and only name a profession.
+description: Build a distinctive, production-quality single-page portfolio for an architect, designer, photographer, engineer, product manager, researcher, finance professional, or any person with projects to present. Use whenever the user asks for a personal website, portfolio, 作品集, 个人主页, studio/about page, or wants to turn a CV, project list, or case studies into a web page — even when they never say "portfolio" and only name a profession.
 ---
 
 # Personal Portfolio Page
@@ -49,6 +49,8 @@ Read [references/design-directions.md](references/design-directions.md) and pick
 - **Gallery** — photography, art, fashion, film. Image-led, near-black, grotesque type, full-bleed plates. Template: `assets/portfolio-gallery.html`.
 - **Editorial** — interiors, design strategy, writing, curation. Warm paper, serif display, rules, side notes. Template: `assets/portfolio-editorial.html`.
 
+For engineering, product, research, and finance roles, choose by the evidence: **Drawing Set** for systems, architecture, and technical artifacts; **Editorial** for decisions, memos, research, and case notes; **Gallery** only when the work is genuinely image-led. The content decides, not the job title.
+
 State the choice in one line before building: who it is for, the page's single job, the direction. If the brief strongly suggests another direction, design it — the presets are a floor, not a cage.
 
 ### 3. Read the content and copy guides
@@ -63,7 +65,7 @@ Copy the template that matches the direction — `assets/portfolio-template.html
 2. Adjust the `:root` tokens — palette, type stacks, spacing, accent — to the chosen direction. The template exposes every tunable as a custom property.
 3. Recompose the hero if the direction calls for it. Keep the section rhythm (identity → index → work → impact → approach → about → contact) unless a different order serves the person better.
 4. Keep the signature devices that fit: sheet numbers, plate captions, technical annotations. Remove the ones that do not.
-5. If images are supplied, place them in `assets/`, reference them relatively, set `width`/`height`, `alt`, and `loading="lazy"` (except the hero). If not, keep the inline SVG plates and make sure each one is described in its `<figcaption>`.
+5. If images are supplied, place them in `assets/`, reference them relatively, set `width`/`height`, `alt`, `decoding="async"`, and `loading="lazy"` (except the hero). Compress to AVIF or WebP with a JPEG fallback, and keep each file under ~300 KB. If not, keep the inline SVG plates and make sure each one is described in its `<figcaption>`.
 6. Delete the `<!-- SAMPLE: ... -->` block and every sample token listed by the checker.
 
 ### 5. QA, then deliver
@@ -74,7 +76,7 @@ Read [references/qa-checklist.md](references/qa-checklist.md). Run the checker b
 node "<skill-dir>/scripts/check-portfolio.mjs" "<output>/index.html"
 ```
 
-Fix every error and review each warning. The checker itself can be tested with `node scripts/self-test.mjs` (clean page should pass, bad page should fail). Then open the real page in a browser at 1440, 768, and 390 px: check the first viewport, horizontal overflow, nav anchors, keyboard focus, and reduced motion. Take a screenshot — full page if the browser supports it, otherwise section by section — and look at it before saying it is done. If a browser tool is unavailable, say the visual check was not run.
+Fix every error and review each warning. Generated pages must pass without `--allow-sample`; that flag exists only for the bundled templates and the showcase, which intentionally keep demo names. The checker itself can be tested with `node scripts/self-test.mjs` (clean page should pass, bad page should fail). Then open the real page in a browser at 1440, 768, and 390 px: check the first viewport, horizontal overflow, nav anchors, keyboard focus, and reduced motion. Take a screenshot — full page if the browser supports it, otherwise section by section — and look at it before saying it is done. If a browser tool is unavailable, say the visual check was not run.
 
 Deliver with:
 

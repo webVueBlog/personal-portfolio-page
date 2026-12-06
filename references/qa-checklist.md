@@ -90,12 +90,13 @@ If the first three are not name → thesis → work, the hierarchy is wrong. If 
 ## 6. Technical checks
 
 - Open the file directly from `file://`; no network requests, no console errors.
-- `node scripts/check-portfolio.mjs index.html` exits 0.
-- `node scripts/self-test.mjs` prints `checker self-test passed`.
+- `node scripts/check-portfolio.mjs index.html` exits 0 (without `--allow-sample`).
+- `npm test` passes: checker self-test and every bundled page.
+- No console errors; include an inline favicon so browsers do not request a missing `/favicon.ico`.
 - Gallery only: every `.plate__slot` is replaced by a real image (with `alt`) or intentionally kept as a typographic title card; no broken `img`.
 - Anchor IDs all exist; `#works`, `#impact`, `#about`, `#contact` land on the right section.
-- No external `src`/`href` except `mailto:`, `tel:`, and in-page `#`.
-- If images are used, they load from `assets/` with relative paths and have dimensions set.
+- No external resource loads (`src`, `srcset`, stylesheet/icon links, CSS `url()`). Normal outbound `<a href="https://...">` links are allowed.
+- If images are used, they load from `assets/` with relative paths, have `width`/`height`, and use lazy loading or explicit high priority. Prefer AVIF/WebP with a JPEG fallback; keep each file under ~300 KB.
 - Print styles are not required, but the page should not explode if printed (optional quick check).
 
 ## 7. Rate, fix, re-check

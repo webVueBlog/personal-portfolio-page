@@ -1,0 +1,42 @@
+name: Feature request
+description: 提议新的方向、模板能力、检查规则或文档改进
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先说明要解决的问题，而不是只给一个功能名。大型改动（新方向、新模板、checker 规则重构）建议先讨论范围。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 谁在什么场景下会遇到？现在的做法为什么不够？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 描述你希望的输出、交互或检查规则。
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的替代方案
+    validations:
+      required: false
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - 单个模板
+        - 三种模板 / 技能流程
+        - checker / CI
+        - 展示站
+        - 文档
+        - 不确定
+    validations:
+      required: true

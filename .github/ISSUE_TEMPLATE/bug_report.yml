@@ -1,0 +1,55 @@
+name: Bug report
+description: 模板、示例页、文档或 checker 出现问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先搜索现有 issue，并确认问题能在最新 `main` 上复现。
+        安全问题请不要在这里提交，见 SECURITY.md。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影响范围
+      options:
+        - Drawing Set 模板
+        - Gallery 模板
+        - Editorial 模板
+        - 展示站 / 示例页
+        - checker / 脚本
+        - 文档
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 实际表现，以及你期望的表现。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开 ...
+        2. 在 ... 宽度下 ...
+        3. 点击 ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 浏览器、操作系统、Node 版本（如果涉及 checker）。
+      placeholder: Chrome 130 / macOS 15 / Node 22
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或补充
+      description: 可拖入截图。请不要上传个人信息、未授权照片或密钥。
+    validations:
+      required: false
